@@ -220,200 +220,232 @@ body {
   color: var(--green);
 }
 
-/* Boot Preloader */
-.boot-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
+/* Scroll-to-Unlock Cyber Vault Opening Sequence */
+.vault-gate {
+  position: relative;
+  height: 190vh;
+  z-index: 40;
+}
+
+.vault-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
   display: grid;
   place-items: center;
   padding: 20px;
-  pointer-events: auto;
-  transition: visibility 0.55s ease;
 }
-.boot-door {
+
+.vault-door {
   position: absolute;
   left: 0;
   width: 100%;
   height: 50.5%;
-  background: radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.08), rgba(3, 6, 11, 0.99) 70%);
-  z-index: 0;
-  transition: transform 0.65s cubic-bezier(0.77, 0, 0.18, 1);
-}
-.boot-door.top {
-  top: 0;
-  border-bottom: 1px solid rgba(0, 255, 136, 0.35);
-}
-.boot-door.bottom {
-  bottom: 0;
-  border-top: 1px solid rgba(0, 229, 255, 0.35);
-}
-.boot-screen.opening .boot-door.top {
-  transform: translateY(-102%);
-}
-.boot-screen.opening .boot-door.bottom {
-  transform: translateY(102%);
-}
-.boot-screen.opening .boot-box {
-  opacity: 0;
-  transform: scale(0.94);
-}
-.boot-screen.hidden {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.boot-box {
-  position: relative;
   z-index: 2;
-  width: min(680px, 100%);
-  background: rgba(6, 11, 19, 0.96);
-  border: 1px solid rgba(0, 255, 136, 0.45);
-  border-radius: var(--radius);
-  box-shadow: 0 0 60px rgba(0, 255, 136, 0.2), inset 0 0 30px rgba(0, 229, 255, 0.06);
-  overflow: hidden;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.boot-laser {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan), var(--green), transparent);
-  box-shadow: 0 0 14px var(--cyan);
-  animation: laserSweep 2s linear infinite;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.08), rgba(4, 7, 13, 0.96) 72%);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  padding: 12px 20px;
+  will-change: transform;
   pointer-events: none;
-  z-index: 3;
 }
 
-.boot-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  background: rgba(0, 255, 136, 0.07);
-  border-bottom: 1px solid rgba(0, 255, 136, 0.22);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+.vault-door.top {
+  top: 0;
+  align-items: flex-end;
+  border-bottom: 2px solid rgba(0, 255, 136, 0.45);
+  box-shadow: 0 10px 40px rgba(0, 255, 136, 0.14);
+  transform: translateY(calc(var(--vp, 0) * -104%));
 }
 
-.boot-title { color: var(--green); margin-left: 6px; }
-
-.skip-boot-btn {
-  margin-left: auto;
-  background: transparent;
-  border: 1px solid rgba(0, 229, 255, 0.45);
-  color: var(--cyan);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  padding: 4px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.skip-boot-btn:hover { background: rgba(0, 229, 255, 0.16); }
-
-.boot-hero-hud {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 18px 20px 10px;
-  border-bottom: 1px dashed rgba(0, 255, 136, 0.18);
+.vault-door.bottom {
+  bottom: 0;
+  align-items: flex-start;
+  border-top: 2px solid rgba(0, 229, 255, 0.45);
+  box-shadow: 0 -10px 40px rgba(0, 229, 255, 0.14);
+  transform: translateY(calc(var(--vp, 0) * 104%));
 }
 
-.boot-reticle {
-  width: 82px;
-  height: 82px;
-  flex-shrink: 0;
+.door-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, rgba(0, 255, 136, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.door-edge {
+  position: relative;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(0, 229, 255, 0.7);
+}
+
+.vault-portal-ring {
+  position: absolute;
+  width: min(520px, 85vw);
+  height: min(520px, 85vw);
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 255, 136, 0.28);
+  box-shadow: 0 0 80px rgba(0, 255, 136, 0.12), inset 0 0 60px rgba(0, 229, 255, 0.08);
+  z-index: 1;
+  pointer-events: none;
+  transform: scale(calc(0.85 + var(--vp, 0) * 1.45)) rotate(calc(var(--vp, 0) * 180deg));
+  opacity: calc(1 - var(--vp, 0) * 0.85);
+}
+
+.vault-hud {
+  position: relative;
+  z-index: 4;
+  width: min(580px, 100%);
+  text-align: center;
+  padding: 32px 26px;
+  border-radius: 16px;
+  background: rgba(6, 11, 19, 0.88);
+  border: 1px solid rgba(0, 255, 136, 0.42);
+  box-shadow: 0 0 70px rgba(0, 255, 136, 0.18);
+  backdrop-filter: blur(14px);
+  transform: scale(calc(1 + var(--vp, 0) * 0.18));
+  opacity: calc(1 - max(0, (var(--vp, 0) - 0.58) / 0.35));
+  pointer-events: auto;
+}
+
+.vault-reticle {
+  width: 108px;
+  height: 108px;
+  margin: 0 auto 14px;
+  transform: rotate(calc(var(--vp, 0) * 240deg));
 }
 .reticle-svg { width: 100%; height: 100%; }
-.ret-ring { fill: none; stroke-width: 1.8; transform-origin: 60px 60px; }
+.ret-ring { fill: none; stroke-width: 1.8; transform-origin: 70px 70px; }
 .ret-ring.outer {
   stroke: var(--green);
-  stroke-dasharray: 18 8;
-  animation: spinCW 5s linear infinite;
+  stroke-dasharray: 22 10;
+  animation: spinCW 8s linear infinite;
 }
 .ret-ring.mid {
   stroke: var(--cyan);
-  stroke-dasharray: 28 12;
-  animation: spinCCW 3.4s linear infinite;
+  stroke-dasharray: 32 14;
+  animation: spinCCW 5s linear infinite;
 }
 .ret-ring.inner {
-  stroke: rgba(0, 255, 136, 0.45);
+  stroke: rgba(0, 255, 136, 0.4);
   stroke-width: 1;
 }
 .ret-shield {
-  fill: rgba(0, 255, 136, 0.12);
+  fill: rgba(0, 255, 136, 0.14);
   stroke: var(--green);
-  stroke-width: 2;
-  animation: pulseGlow 1.3s ease-in-out infinite;
+  stroke-width: 2.2;
+  animation: pulseGlow 1.5s ease-in-out infinite;
 }
 
-.boot-meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.boot-brand-line {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 0.06em;
-}
-.boot-hex {
-  font-size: 0.74rem;
+.vault-kicker {
+  font-size: 0.76rem;
   color: var(--cyan);
+  letter-spacing: 0.14em;
+  margin-bottom: 6px;
 }
-.boot-pct-row {
+
+.vault-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.vault-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.vault-decrypt-panel {
+  text-align: left;
+  background: rgba(3, 6, 11, 0.9);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+
+.vault-status-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.76rem;
-  color: var(--text-muted);
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
 }
-.boot-pct-row strong {
+.vault-status-row strong {
   color: var(--green);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
-.boot-log {
-  padding: 14px 20px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  min-height: 148px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  color: #cfe3dc;
-}
-
-.boot-granted {
-  text-align: center;
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #04100a;
-  background: linear-gradient(90deg, var(--green), var(--cyan));
-  padding: 0;
-  max-height: 0;
-  opacity: 0;
+.vault-bar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
   overflow: hidden;
-  transition: all 0.28s ease;
+  margin-bottom: 8px;
 }
-.boot-granted.active {
-  padding: 8px 14px;
-  max-height: 44px;
-  opacity: 1;
-}
-
-.boot-progress-wrap { height: 5px; background: rgba(255, 255, 255, 0.06); }
-.boot-progress-bar {
+.vault-bar-fill {
   height: 100%;
-  width: 0%;
+  width: calc(var(--vp, 0) * 100%);
   background: linear-gradient(90deg, var(--green), var(--cyan));
   box-shadow: 0 0 14px var(--green);
-  transition: width 0.12s linear;
+}
+
+.vault-hex-line {
+  font-size: 0.7rem;
+  color: var(--cyan);
+}
+
+.vault-scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--green);
+  letter-spacing: 0.08em;
+}
+
+.mouse-icon {
+  width: 22px;
+  height: 36px;
+  border: 2px solid var(--green);
+  border-radius: 99px;
+  position: relative;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+}
+.mouse-icon span {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 4px;
+  height: 7px;
+  background: var(--cyan);
+  border-radius: 99px;
+  transform: translateX(-50%);
+  animation: scrollWheel 1.5s ease-in-out infinite;
+}
+
+.vault-enter-btn {
+  margin-top: 4px;
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  color: var(--cyan);
+  font-size: 0.72rem;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.vault-enter-btn:hover {
+  background: rgba(0, 255, 136, 0.18);
+  transform: translateY(-1px);
 }
 
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -423,13 +455,13 @@ body {
 
 @keyframes spinCW { to { transform: rotate(360deg); } }
 @keyframes spinCCW { to { transform: rotate(-360deg); } }
-@keyframes laserSweep {
-  0% { top: 0%; opacity: 0.2; }
-  50% { opacity: 0.95; }
-  100% { top: 100%; opacity: 0.2; }
+@keyframes scrollWheel {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  75% { opacity: 0.2; transform: translate(-50%, 14px); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
 }
 
-/* Header & Telemetry */
+/* Header & Telemetry (reveals cleanly once vault unlocks) */
 .site-header {
   position: sticky;
   top: 0;
@@ -437,7 +469,15 @@ body {
   backdrop-filter: blur(16px);
   background: rgba(4, 7, 13, 0.84);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.18);
-  transition: border-color 0.45s ease;
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.45s ease;
+}
+body.vault-unlocked .site-header {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .telemetry-strip {

@@ -37,87 +37,82 @@
   }
 
   /* ----------------------------------------
-     1. Hi-Tech Boot Sequence & Shutter Reveal
+     1. Scroll-to-Unlock Cyber Vault Opening
   ---------------------------------------- */
-  const bootScreen = document.getElementById("boot-screen");
-  const bootLog = document.getElementById("boot-log");
-  const bootProgress = document.getElementById("boot-progress-bar");
-  const bootPct = document.getElementById("boot-pct");
-  const bootHex = document.getElementById("boot-hex");
-  const bootGranted = document.getElementById("boot-granted");
-  const skipBootBtn = document.getElementById("skip-boot");
+  const vaultGate = document.getElementById("vault-gate");
+  const vaultPct = document.getElementById("vault-pct");
+  const vaultStatusText = document.getElementById("vault-status-text");
+  const vaultHexLine = document.getElementById("vault-hex-line");
+  const vaultEnterBtn = document.getElementById("vault-enter-btn");
+  const heroSection = document.getElementById("hero");
 
-  const bootLines = [
-    "[0.014s] [OK] Initializing CYBER_HUD v3.5 & adaptive color matrix...",
-    "[0.238s] [OK] Mounting Linux namespaces (ns-hq <-> ns-branch)...",
-    "[0.512s] [OK] Activating WireGuard wg0 & iptables packet rules...",
-    "[0.845s] [OK] Loading DFIR Windows startup persistence signatures...",
-    "[1.180s] [GRANTED] Handshake verified -> JAINAM SHAH // SEC_OPS"
-  ];
+  const cipherPool = "0123456789ABCDEF";
+  function makeHexFromProgress(p) {
+    const seed = Math.floor(p * 1000);
+    let out = "0x";
+    for (let i = 0; i < 8; i++) {
+      out += cipherPool[(seed * (i + 3) + i * 7) % 16];
+    }
+    return out;
+  }
 
-  let bootDismissed = false;
-  let hexTimer = null;
-  let pctTimer = null;
-
-  function dismissBoot(immediate = false) {
-    if (bootDismissed || !bootScreen) return;
-    bootDismissed = true;
-    clearInterval(hexTimer);
-    clearInterval(pctTimer);
-    if (immediate) {
-      bootScreen.classList.add("hidden");
-      document.body.classList.add("boot-done");
+  function updateVaultOnScroll() {
+    if (!vaultGate) {
+      document.body.classList.add("vault-unlocked");
       return;
     }
-    bootScreen.classList.add("opening");
-    setTimeout(() => {
-      bootScreen.classList.add("hidden");
-      document.body.classList.add("boot-done");
-    }, 680);
+    if (prefersReducedMotion) {
+      document.body.style.setProperty("--vp", "1");
+      document.body.classList.add("vault-unlocked");
+      return;
+    }
+
+    const totalRange = Math.max(1, vaultGate.offsetHeight - window.innerHeight);
+    const raw = window.scrollY / totalRange;
+    const p = Math.min(1, Math.max(0, raw));
+    document.body.style.setProperty("--vp", p.toFixed(4));
+
+    const pct = Math.round(p * 100);
+    if (vaultPct) vaultPct.textContent = `${pct}%`;
+
+    if (vaultStatusText) {
+      if (pct === 0) {
+        vaultStatusText.textContent = "LOCKED // SCROLL DOWN TO DECRYPT";
+      } else if (pct < 85) {
+        vaultStatusText.textContent = "BREACHING FIREWALL & NAMESPACES...";
+      } else {
+        vaultStatusText.textContent = "[ ACCESS GRANTED // ENTERING SEC_OPS ]";
+      }
+    }
+
+    if (vaultHexLine) {
+      if (pct === 0) {
+        vaultHexLine.textContent = "CIPHER: 0x00A4F9E2 // AWAITING SCROLL INPUT";
+      } else if (pct < 100) {
+        vaultHexLine.textContent = `HANDSHAKE: ${makeHexFromProgress(p)} // DECRYPTING DOSSIER`;
+      } else {
+        vaultHexLine.textContent = "SESSION VERIFIED // WELCOME TO JAINAM.SEC";
+      }
+    }
+
+    document.body.classList.toggle("vault-unlocked", p >= 0.78);
   }
 
-  if (skipBootBtn) {
-    skipBootBtn.addEventListener("click", () => dismissBoot(true));
-  }
+  window.addEventListener("scroll", updateVaultOnScroll, { passive: true });
+  window.addEventListener("resize", updateVaultOnScroll, { passive: true });
 
-  if (prefersReducedMotion) {
-    dismissBoot(true);
-  } else if (bootLog && bootProgress) {
-    let pct = 0;
-    pctTimer = setInterval(() => {
-      if (bootDismissed) return;
-      pct = Math.min(100, pct + 4);
-      bootProgress.style.width = `${pct}%`;
-      if (bootPct) bootPct.textContent = `${pct}%`;
-      if (pct >= 100) clearInterval(pctTimer);
-    }, 52);
-
-    hexTimer = setInterval(() => {
-      if (!bootHex || bootDismissed) return;
-      const randHex = Math.floor(Math.random() * 0xffffffff)
-        .toString(16)
-        .toUpperCase()
-        .padStart(8, "0");
-      bootHex.textContent = `KEY_EXCHANGE: 0x${randHex} :: CHACHA20_TLS1.3`;
-    }, 95);
-
-    bootLines.forEach((line, idx) => {
-      setTimeout(() => {
-        if (bootDismissed) return;
-        const p = document.createElement("div");
-        p.innerHTML = line
-          .replace("[OK]", '<span style="color:#00ff88">[OK]</span>')
-          .replace("[GRANTED]", '<span style="color:#00e5ff">[GRANTED]</span>');
-        bootLog.appendChild(p);
-      }, idx * 250);
+  if (vaultEnterBtn && heroSection) {
+    vaultEnterBtn.addEventListener("click", () => {
+      heroSection.scrollIntoView({ behavior: "smooth" });
     });
-
-    setTimeout(() => {
-      if (!bootDismissed && bootGranted) bootGranted.classList.add("active");
-    }, 1350);
-
-    setTimeout(() => dismissBoot(false), 1850);
   }
+
+  // If visitor arrives via a hash (#skills, #projects, etc.), unlock right away
+  if (window.location.hash && window.location.hash !== "#top") {
+    document.body.classList.add("vault-unlocked");
+    document.body.style.setProperty("--vp", "1");
+  }
+  updateVaultOnScroll();
 
   /* ----------------------------------------
      2. Live Clock, Ticker & Footer Year
