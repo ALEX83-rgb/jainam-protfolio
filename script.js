@@ -429,7 +429,7 @@
   });
 
   /* ----------------------------------------
-     10. Copy Buttons, Toast & Contact Form
+     10. Copy Buttons & Toast
   ---------------------------------------- */
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -454,20 +454,6 @@
       }
     });
   });
-
-  const contactForm = document.getElementById("contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("sender-name")?.value.trim() || "Visitor";
-      const email = document.getElementById("sender-email")?.value.trim() || "";
-      const message = document.getElementById("sender-msg")?.value.trim() || "";
-      const subject = encodeURIComponent(`[Portfolio Inquiry] from ${name}`);
-      const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-      window.location.href = `mailto:jainammm2312@gmail.com?subject=${subject}&body=${body}`;
-      showToast("[TRANSMITTING] Launching mail client...");
-    });
-  }
 
   /* ----------------------------------------
      11. Dual Hi-Tech Canvases (Matrix Rain + Packet Mesh)

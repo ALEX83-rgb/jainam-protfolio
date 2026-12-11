@@ -1188,9 +1188,9 @@ body {
 .lang-meta { font-size: 0.8rem; color: var(--text-muted); }
 
 /* Contact */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.contact-channels, .contact-form { padding: 28px; }
-.contact-channels h3, .contact-form h3 { font-size: 0.92rem; margin-bottom: 18px; }
+.contact-grid { display: grid; grid-template-columns: 1fr; max-width: 780px; }
+.contact-channels { padding: 28px; }
+.contact-channels h3 { font-size: 0.92rem; margin-bottom: 18px; }
 
 .endpoint-item {
   display: flex;
@@ -1215,21 +1215,6 @@ body {
   cursor: pointer;
 }
 .copy-btn:hover { background: rgba(var(--accent-rgb), 0.24); }
-
-.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-.form-group label { font-size: 0.74rem; color: var(--text-muted); }
-.form-group input, .form-group textarea {
-  background: rgba(4, 7, 13, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  padding: 10px 12px;
-  color: #fff;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  outline: none;
-}
-.form-group input:focus, .form-group textarea:focus { border-color: var(--cyan); }
-.form-note { margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); }
 
 /* Footer */
 .site-footer {
