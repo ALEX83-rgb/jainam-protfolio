@@ -39,15 +39,43 @@
 <body data-skill-theme="cyber">
   <!-- Boot Preloader -->
   <div id="boot-screen" class="boot-screen" aria-label="System boot sequence">
-    <div class="boot-box">
+    <div class="boot-door top" aria-hidden="true"></div>
+    <div class="boot-door bottom" aria-hidden="true"></div>
+    <div class="boot-box" id="boot-box">
+      <div class="boot-laser" aria-hidden="true"></div>
       <div class="boot-header">
         <span class="dot red"></span>
         <span class="dot amber"></span>
         <span class="dot green"></span>
-        <span class="boot-title">CYBER_HUD // SEC_OPS_KERNEL v3.0</span>
+        <span class="boot-title">CYBER_HUD // SEC_OPS_KERNEL v3.5</span>
         <button id="skip-boot" class="skip-boot-btn" type="button">[SKIP &gt;&gt;]</button>
       </div>
+
+      <div class="boot-hero-hud">
+        <div class="boot-reticle" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="reticle-svg">
+            <circle cx="60" cy="60" r="54" class="ret-ring outer" />
+            <circle cx="60" cy="60" r="42" class="ret-ring mid" />
+            <circle cx="60" cy="60" r="28" class="ret-ring inner" />
+            <path d="M60 38L44 45v13c0 11 6.8 20.6 16 23 9.2-2.4 16-12 16-23V45L60 38z" class="ret-shield" />
+          </svg>
+        </div>
+        <div class="boot-meta mono">
+          <div class="boot-brand-line">JAINAM<span class="accent">.SEC</span> // OPS_INIT</div>
+          <div class="boot-hex" id="boot-hex">KEY_EXCHANGE: 0x0000A8F4 :: TLS 1.3</div>
+          <div class="boot-pct-row">
+            <span>DECRYPTING DOSSIER</span>
+            <strong id="boot-pct">0%</strong>
+          </div>
+        </div>
+      </div>
+
       <div id="boot-log" class="boot-log" aria-live="polite"></div>
+
+      <div id="boot-granted" class="boot-granted mono">
+        [ ACCESS GRANTED // SEC_OPS ONLINE ]
+      </div>
+
       <div class="boot-progress-wrap">
         <div id="boot-progress-bar" class="boot-progress-bar"></div>
       </div>

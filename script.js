@@ -37,32 +37,70 @@
   }
 
   /* ----------------------------------------
-     1. Boot Sequence Preloader
+     1. Hi-Tech Boot Sequence & Shutter Reveal
   ---------------------------------------- */
   const bootScreen = document.getElementById("boot-screen");
   const bootLog = document.getElementById("boot-log");
   const bootProgress = document.getElementById("boot-progress-bar");
+  const bootPct = document.getElementById("boot-pct");
+  const bootHex = document.getElementById("boot-hex");
+  const bootGranted = document.getElementById("boot-granted");
   const skipBootBtn = document.getElementById("skip-boot");
 
   const bootLines = [
-    "[OK] Initializing CYBER_HUD v3.0 & adaptive color matrix...",
-    "[OK] Mounting Linux namespaces (ns-hq <-> ns-branch)...",
-    "[OK] Activating WireGuard wg0 & iptables packet rules...",
-    "[OK] Loading DFIR Windows startup persistence triage...",
-    "[GRANTED] Telemetry online -> JAINAM SHAH // SEC_OPS"
+    "[0.014s] [OK] Initializing CYBER_HUD v3.5 & adaptive color matrix...",
+    "[0.238s] [OK] Mounting Linux namespaces (ns-hq <-> ns-branch)...",
+    "[0.512s] [OK] Activating WireGuard wg0 & iptables packet rules...",
+    "[0.845s] [OK] Loading DFIR Windows startup persistence signatures...",
+    "[1.180s] [GRANTED] Handshake verified -> JAINAM SHAH // SEC_OPS"
   ];
 
   let bootDismissed = false;
-  function dismissBoot() {
+  let hexTimer = null;
+  let pctTimer = null;
+
+  function dismissBoot(immediate = false) {
     if (bootDismissed || !bootScreen) return;
     bootDismissed = true;
-    bootScreen.classList.add("hidden");
+    clearInterval(hexTimer);
+    clearInterval(pctTimer);
+    if (immediate) {
+      bootScreen.classList.add("hidden");
+      document.body.classList.add("boot-done");
+      return;
+    }
+    bootScreen.classList.add("opening");
+    setTimeout(() => {
+      bootScreen.classList.add("hidden");
+      document.body.classList.add("boot-done");
+    }, 680);
   }
-  if (skipBootBtn) skipBootBtn.addEventListener("click", dismissBoot);
+
+  if (skipBootBtn) {
+    skipBootBtn.addEventListener("click", () => dismissBoot(true));
+  }
 
   if (prefersReducedMotion) {
-    dismissBoot();
+    dismissBoot(true);
   } else if (bootLog && bootProgress) {
+    let pct = 0;
+    pctTimer = setInterval(() => {
+      if (bootDismissed) return;
+      pct = Math.min(100, pct + 4);
+      bootProgress.style.width = `${pct}%`;
+      if (bootPct) bootPct.textContent = `${pct}%`;
+      if (pct >= 100) clearInterval(pctTimer);
+    }, 52);
+
+    hexTimer = setInterval(() => {
+      if (!bootHex || bootDismissed) return;
+      const randHex = Math.floor(Math.random() * 0xffffffff)
+        .toString(16)
+        .toUpperCase()
+        .padStart(8, "0");
+      bootHex.textContent = `KEY_EXCHANGE: 0x${randHex} :: CHACHA20_TLS1.3`;
+    }, 95);
+
     bootLines.forEach((line, idx) => {
       setTimeout(() => {
         if (bootDismissed) return;
@@ -71,10 +109,14 @@
           .replace("[OK]", '<span style="color:#00ff88">[OK]</span>')
           .replace("[GRANTED]", '<span style="color:#00e5ff">[GRANTED]</span>');
         bootLog.appendChild(p);
-        bootProgress.style.width = `${Math.round(((idx + 1) / bootLines.length) * 100)}%`;
-      }, idx * 210);
+      }, idx * 250);
     });
-    setTimeout(dismissBoot, bootLines.length * 210 + 380);
+
+    setTimeout(() => {
+      if (!bootDismissed && bootGranted) bootGranted.classList.add("active");
+    }, 1350);
+
+    setTimeout(() => dismissBoot(false), 1850);
   }
 
   /* ----------------------------------------
