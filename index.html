@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jainam Shah | Ethical Hacker &amp; Cyber Security Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Jainam Shah — B.Sc. Cyber Security student at Indus University specializing in network security, Linux administration, iptables firewalls, WireGuard VPNs, traffic analysis, and DFIR."
+  />
+  <meta name="author" content="Jainam Shah" />
+  <link rel="canonical" href="https://jainamprotfolio.website/" />
+  <meta property="og:url" content="https://jainamprotfolio.website/" />
+  <meta property="og:title" content="Jainam Shah | Ethical Hacker &amp; Cyber Security Portfolio" />
+  <meta
+    property="og:description"
+    content="Network Security, Linux Namespaces, WireGuard VPN, Traffic Inspection (Wireshark/tcpdump), and Digital Forensics (DFIR)."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05080d" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Inline SVG Shield/Terminal Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305080d'/%3E%3Cpath d='M32 8L12 16v14c0 13.5 8.5 25.3 20 28 11.5-2.7 20-14.5 20-28V16L32 8z' fill='none' stroke='%2300ff88' stroke-width='3'/%3E%3Cpath d='M22 28l7 6-7 6M32 40h10' stroke='%2300e5ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Boot Preloader -->
+  <div id="boot-screen" class="boot-screen" aria-label="System boot sequence">
+    <div class="boot-box">
+      <div class="boot-header">
+        <span class="dot red"></span>
+        <span class="dot amber"></span>
+        <span class="dot green"></span>
+        <span class="boot-title">KERNEL // SEC_OPS_INIT v2.7</span>
+        <button id="skip-boot" class="skip-boot-btn" type="button">[SKIP &gt;&gt;]</button>
+      </div>
+      <div id="boot-log" class="boot-log" aria-live="polite"></div>
+      <div class="boot-progress-wrap">
+        <div id="boot-progress-bar" class="boot-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Canvases & Subtle Scanlines -->
+  <canvas id="cyber-canvas" class="cyber-canvas" aria-hidden="true"></canvas>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Telemetry Bar & Navbar -->
+  <header class="site-header" id="top">
+    <div class="telemetry-strip">
+      <div class="container telemetry-inner">
+        <div class="telemetry-left">
+          <span class="status-pulse"></span>
+          <span class="mono">NODE: <strong>AHMEDABAD-IN</strong></span>
+          <span class="sep">//</span>
+          <span class="mono">TARGET: <strong>ENTRY-LEVEL CYBERSECURITY OPS</strong></span>
+        </div>
+        <div class="telemetry-right mono">
+          <span id="live-clock">UTC+05:30 --:--:--</span>
+          <span class="sep">|</span>
+          <span class="badge-secure">SEC: ENCRYPTED</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="Jainam Shah Home">
+        <span class="brand-bracket">[</span>
+        <span class="brand-name">JAINAM<span class="accent">.SEC</span></span>
+        <span class="brand-bracket">]</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#about" class="nav-link"><span class="nav-idx">01.</span>About</a></li>
+        <li><a href="#skills" class="nav-link"><span class="nav-idx">02.</span>Arsenal</a></li>
+        <li><a href="#projects" class="nav-link"><span class="nav-idx">03.</span>Labs</a></li>
+        <li><a href="#certifications" class="nav-link"><span class="nav-idx">04.</span>Certs</a></li>
+        <li><a href="#education" class="nav-link"><span class="nav-idx">05.</span>Education</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Establish Comms</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="clearance-tag mono">
+            <span class="tag-dot"></span>
+            <span>B.SC. CYBER SECURITY // INDUS UNIVERSITY (2027)</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-prefix mono">$ whoami &gt;</span>
+            <span class="glitch-name" data-text="JAINAM SHAH">JAINAM SHAH</span>
+          </h1>
+
+          <div class="role-line mono" aria-live="polite">
+            <span class="prompt-arrow">&gt;_</span>
+            <span id="typed-role" class="typed-role">Ethical Hacker &amp; Cyber Security Student</span>
+            <span class="cursor-blink">|</span>
+          </div>
+
+          <p class="hero-summary">
+            Hands-on Cyber Security undergraduate building isolated Linux network topologies,
+            hardened <strong>iptables</strong> firewalls, encrypted <strong>WireGuard</strong> VPN
+            tunnels, and conducting packet inspection &amp; Windows persistence <strong>DFIR</strong>
+            investigations.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Inspect Security Labs</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Contact / Hire</span>
+            </a>
+            <a
+              href="https://github.com/ALEX83-rgb"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost mono"
+            >
+              GitHub://ALEX83-rgb
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-val mono" data-count="3">3</span>
+              <span class="metric-label">Hands-On Security Labs</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val mono" data-count="7">7</span>
+              <span class="metric-label">Verified Certifications</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val mono">DFIR + NET</span>
+              <span class="metric-label">Core Focus Domains</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Console -->
+        <div class="hero-terminal reveal" data-delay="150">
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot amber"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title mono">jainam@sec-ops:~ (interactive)</span>
+              <span class="terminal-badge mono">SSH</span>
+            </div>
+
+            <div class="terminal-body mono" id="terminal-output" tabindex="0">
+              <div class="term-line muted">Last login: Interactive Security Dossier v2.7</div>
+              <div class="term-line">
+                <span class="t-prompt">jainam@kali:~$</span> <span class="t-cmd">cat profile.json</span>
+              </div>
+              <div class="term-block">
+{<br />
+&nbsp;&nbsp;"name": <span class="t-str">"Jainam Shah"</span>,<br />
+&nbsp;&nbsp;"location": <span class="t-str">"Ahmedabad, Gujarat, India"</span>,<br />
+&nbsp;&nbsp;"degree": <span class="t-str">"B.Sc. Cyber Security (Expected 2027)"</span>,<br />
+&nbsp;&nbsp;"stack": [<span class="t-str">"Linux"</span>, <span class="t-str">"iptables"</span>, <span class="t-str">"WireGuard"</span>, <span class="t-str">"Wireshark"</span>, <span class="t-str">"tcpdump"</span>, <span class="t-str">"Docker"</span>],<br />
+&nbsp;&nbsp;"status": <span class="t-ok">"READY_FOR_CYBER_OPS"</span><br />
+}
+              </div>
+              <div class="term-line muted">Type a command below or click a quick probe:</div>
+            </div>
+
+            <div class="terminal-quick-cmds mono">
+              <button type="button" class="cmd-chip" data-cmd="help">help</button>
+              <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="cmd-chip" data-cmd="skills">skills</button>
+              <button type="button" class="cmd-chip" data-cmd="projects">projects</button>
+              <button type="button" class="cmd-chip" data-cmd="certs">certs</button>
+              <button type="button" class="cmd-chip" data-cmd="nmap">nmap</button>
+              <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+            </div>
+
+            <form class="terminal-input-row mono" id="terminal-form" autocomplete="off">
+              <label for="terminal-input" class="t-prompt">jainam@kali:~$</label>
+              <input
+                id="terminal-input"
+                type="text"
+                placeholder="type 'help', 'skills', 'projects', 'contact'..."
+                spellcheck="false"
+                aria-label="Interactive terminal command input"
+              />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / DOSSIER SECTION -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono">// 01. SUBJECT DOSSIER</span>
+          <h2 class="section-title">Professional Summary</h2>
+        </div>
+
+        <div class="dossier-grid">
+          <div class="dossier-card glass-panel reveal">
+            <div class="panel-corner tl"></div>
+            <div class="panel-corner br"></div>
+            <h3 class="mono accent-cyan">&gt; MISSION BRIEFING</h3>
+            <p class="dossier-text">
+              B.Sc. Cyber Security student at <strong>Indus University</strong> (expected 2027) with
+              practical project experience in network security, Linux system administration, firewall
+              configuration, VPN technologies, network traffic analysis, and digital forensics.
+            </p>
+            <p class="dossier-text">
+              Familiar with cybersecurity concepts, network monitoring, threat intelligence
+              fundamentals, and Windows persistence investigation. Hands-on with
+              <strong>Wireshark</strong>, <strong>tcpdump</strong>, <strong>Cisco Packet Tracer</strong>,
+              <strong>Docker</strong>, and <strong>WireGuard</strong>. Seeking an entry-level
+              opportunity to apply technical knowledge, strengthen practical security skills, and
+              contribute to cybersecurity operations.
+            </p>
+
+            <div class="dossier-tags mono">
+              <span>#NetworkSecurity</span>
+              <span>#EthicalHacking</span>
+              <span>#LinuxAdmin</span>
+              <span>#PacketAnalysis</span>
+              <span>#DFIR</span>
+              <span>#ThreatIntel</span>
+            </div>
+          </div>
+
+          <div class="dossier-specs glass-panel reveal" data-delay="120">
+            <h3 class="mono accent-green">&gt; TELEMETRY &amp; ATTRIBUTES</h3>
+            <ul class="spec-list mono">
+              <li>
+                <span class="spec-key">BASE_LOCATION</span>
+                <span class="spec-val">Ahmedabad, Gujarat, India</span>
+              </li>
+              <li>
+                <span class="spec-key">INSTITUTION</span>
+                <span class="spec-val">Indus University (B.Sc. Cyber Security)</span>
+              </li>
+              <li>
+                <span class="spec-key">GRADUATION</span>
+                <span class="spec-val">Expected 2027</span>
+              </li>
+              <li>
+                <span class="spec-key">LANGUAGES</span>
+                <span class="spec-val">Gujarati • Hindi • English</span>
+              </li>
+              <li>
+                <span class="spec-key">EMAIL</span>
+                <span class="spec-val">jainammm2312@gmail.com</span>
+              </li>
+              <li>
+                <span class="spec-key">PHONE</span>
+                <span class="spec-val">+91 6353537903</span>
+              </li>
+              <li>
+                <span class="spec-key">AVAILABILITY</span>
+                <span class="spec-val t-ok">Open to Internships &amp; Entry-Level SOC / SecOps</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS / ARSENAL -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono">// 02. CAPABILITY MATRIX</span>
+          <h2 class="section-title">Technical Arsenal</h2>
+          <p class="section-subtitle">
+            Filter operational domains across networking, defensive firewalls, packet inspection,
+            and digital forensics.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Skill category filters">
+          <button class="filter-btn active mono" type="button" data-filter="all">[*] ALL_MODULES</button>
+          <button class="filter-btn mono" type="button" data-filter="network">NETWORKING &amp; SEC</button>
+          <button class="filter-btn mono" type="button" data-filter="tools">TOOLS &amp; OS</button>
+          <button class="filter-btn mono" type="button" data-filter="dfir">DFIR &amp; THREAT_INTEL</button>
+          <button class="filter-btn mono" type="button" data-filter="fundamentals">FUNDAMENTALS</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <article class="skill-card glass-panel reveal" data-category="fundamentals">
+            <div class="skill-head">
+              <span class="skill-code mono">MOD_01</span>
+              <span class="skill-badge mono">CORE</span>
+            </div>
+            <h3>Cybersecurity Fundamentals</h3>
+            <div class="skill-meter"><div class="skill-fill" style="--level: 88%"></div></div>
+            <ul class="chip-list">
+              <li>CIA Triad</li>
+              <li>Common Cyber Threats</li>
+              <li>Vulnerabilities</li>
+              <li>Risk Awareness</li>
+              <li>Security Principles</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel reveal" data-category="network">
+            <div class="skill-head">
+              <span class="skill-code mono">MOD_02</span>
+              <span class="skill-badge mono">ROUTING</span>
+            </div>
+            <h3>Networking</h3>
+            <div class="skill-meter"><div class="skill-fill" style="--level: 90%"></div></div>
+            <ul class="chip-list">
+              <li>TCP/IP</li>
+              <li>DNS &amp; DHCP</li>
+              <li>VLANs</li>
+              <li>OSPF</li>
+              <li>IP Addressing</li>
+              <li>Routing &amp; Switching</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel reveal" data-category="network">
+            <div class="skill-head">
+              <span class="skill-code mono">MOD_03</span>
+              <span class="skill-badge mono">DEFENSE</span>
+            </div>
+            <h3>Network Security</h3>
+            <div class="skill-meter"><div class="skill-fill" style="--level: 92%"></div></div>
+            <ul class="chip-list">
+              <li>Firewall Configuration</li>
+              <li>iptables</li>
+              <li>Traffic Filtering</li>
+              <li>VPN Fundamentals</li>
+              <li>Network Traffic Inspection</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel reveal" data-category="tools">
+            <div class="skill-head">
+              <span class="skill-code mono">MOD_04</span>
+              <span class="skill-badge mono">TOOLING</span>
+            </div>
+            <h3>Security Tools</h3>
+            <div class="skill-meter"><div class="skill-fill" style="--level: 91%"></div></div>
+            <ul class="chip-list">
+              <li>Wireshark</li>
+              <li>tcpdump</li>
+              <li>Cisco Packet Tracer</li>
+              <li>Docker</li>
+              <li>WireGuard</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel reveal" data-category="tools">
+            <div class="skill-head">
+              <span class="skill-code mono">MOD_05</span>
+              <span class="skill-badge mono">PLATFORMS</span>
+            </div>
+            <h3>Operating Systems</h3>
+            <div class="skill-meter"><div class="skill-fill" style="--level: 89%"></div></div>
+            <ul class="chip-list">
+              <li>Linux</li>
+              <li>Windows</li>
+              <li>Linux Command-Line Interface</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel reveal" data-category="dfir">
+            <div class="skill-head">
+              <span class="skill-code mono">MOD_06</span>
+              <span class="skill-badge mono">FORENSICS</span>
+            </div>
+            <h3>Digital Forensics (DFIR)</h3>
+            <div class="skill-meter"><div class="skill-fill" style="--level: 85%"></div></div>
+            <ul class="chip-list">
+              <li>DFIR Fundamentals</li>
+              <li>Windows Startup Persistence Artifacts</li>
+              <li>Basic Artifact Analysis</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel reveal" data-category="dfir fundamentals">
+            <div class="skill-head">
+              <span class="skill-code mono">MOD_07</span>
+              <span class="skill-badge mono">INTEL</span>
+            </div>
+            <h3>Security Knowledge</h3>
+            <div class="skill-meter"><div class="skill-fill" style="--level: 84%"></div></div>
+            <ul class="chip-list">
+              <li>Threat Intelligence Fundamentals</li>
+              <li>Network Monitoring</li>
+              <li>Incident Investigation Basics</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT EXPERIENCE / LABS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono">// 03. FIELD OPERATIONS &amp; LABS</span>
+          <h2 class="section-title">Project Experience</h2>
+          <p class="section-subtitle">
+            Hands-on security engineering labs with live topology previews, firewall policies,
+            encrypted tunnel inspection, and DFIR artifact triage.
+          </p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1 -->
+          <article class="project-card glass-panel reveal">
+            <div class="project-main">
+              <div class="project-meta mono">
+                <span class="project-id">LAB_01 // NETWORK ARCHITECTURE</span>
+                <a
+                  href="https://github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="repo-link"
+                >
+                  github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab ↗
+                </a>
+              </div>
+
+              <h3>Linux Network Namespaces and Enterprise Routing Lab</h3>
+
+              <div class="tech-pills mono">
+                <span>Linux</span>
+                <span>Namespaces</span>
+                <span>veth</span>
+                <span>iptables</span>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Built an isolated Head Office and Branch network topology using Linux network namespaces.</li>
+                <li>Configured IP addressing, packet forwarding and static routes for inter-network connectivity.</li>
+                <li>Implemented iptables firewall rules to filter network traffic.</li>
+                <li>Tested connectivity between namespaces using ping and Linux networking commands.</li>
+              </ul>
+            </div>
+
+            <div class="project-visual">
+              <div class="visual-header mono">
+                <span>TOPOLOGY // veth + iptables</span>
+                <span class="live-indicator">ROUTING ACTIVE</span>
+              </div>
+              <svg class="topology-svg" viewBox="0 0 360 175" role="img" aria-label="Linux Namespace Topology Diagram">
+                <defs>
+                  <linearGradient id="pktGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00ff88" />
+                    <stop offset="100%" stop-color="#00e5ff" />
+                  </linearGradient>
+                </defs>
+                <!-- Animated paths -->
+                <line x1="78" y1="88" x2="178" y2="88" class="topo-line" />
+                <line x1="182" y1="88" x2="282" y2="88" class="topo-line" />
+                <circle r="4" fill="#00ff88" class="packet-dot">
+                  <animateMotion dur="2.4s" repeatCount="indefinite" path="M78,88 L282,88" />
+                </circle>
+                <circle r="3.5" fill="#00e5ff" class="packet-dot">
+                  <animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M282,88 L78,88" />
+                </circle>
+
+                <!-- Nodes -->
+                <rect x="16" y="54" width="84" height="68" rx="8" class="topo-node" />
+                <text x="58" y="80" text-anchor="middle" class="topo-label">ns-hq</text>
+                <text x="58" y="98" text-anchor="middle" class="topo-sub">Head Office</text>
+                <text x="58" y="112" text-anchor="middle" class="topo-ip">veth-hq</text>
+
+                <rect x="138" y="46" width="84" height="84" rx="8" class="topo-node firewall" />
+                <text x="180" y="74" text-anchor="middle" class="topo-label warn">iptables</text>
+                <text x="180" y="92" text-anchor="middle" class="topo-sub">Router NS</text>
+                <text x="180" y="108" text-anchor="middle" class="topo-ip">ip_forward=1</text>
+
+                <rect x="260" y="54" width="84" height="68" rx="8" class="topo-node" />
+                <text x="302" y="80" text-anchor="middle" class="topo-label">ns-branch</text>
+                <text x="302" y="98" text-anchor="middle" class="topo-sub">Branch Net</text>
+                <text x="302" y="112" text-anchor="middle" class="topo-ip">veth-br</text>
+              </svg>
+              <div class="mini-cli mono">
+                <code>$ ip netns exec ns-hq ping -c 2 10.20.0.2</code>
+                <span class="t-ok">64 bytes from 10.20.0.2: icmp_seq=1 ttl=63 time=0.08ms</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card glass-panel reveal">
+            <div class="project-main">
+              <div class="project-meta mono">
+                <span class="project-id">LAB_02 // ENCRYPTED TUNNELLING</span>
+                <a
+                  href="https://github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="repo-link"
+                >
+                  github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab ↗
+                </a>
+              </div>
+
+              <h3>Containerized VPN Gateway and Traffic Inspection Lab</h3>
+
+              <div class="tech-pills mono">
+                <span>Docker</span>
+                <span>WireGuard</span>
+                <span>iptables</span>
+                <span>tcpdump</span>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Created isolated Docker networks to simulate enterprise site environments.</li>
+                <li>Configured WireGuard gateway and peer-routing settings to practise encrypted VPN tunnelling.</li>
+                <li>Implemented iptables firewall rules to restrict selected network traffic.</li>
+                <li>Used tcpdump to capture and inspect WireGuard UDP traffic.</li>
+              </ul>
+            </div>
+
+            <div class="project-visual">
+              <div class="visual-header mono">
+                <span>CAPTURE // wg0 UDP:51820</span>
+                <span class="live-indicator cyan">TUNNEL ENCRYPTED</span>
+              </div>
+              <svg class="topology-svg" viewBox="0 0 360 175" role="img" aria-label="WireGuard Docker VPN Lab Diagram">
+                <line x1="92" y1="88" x2="268" y2="88" class="topo-line tunnel" />
+                <circle r="4.5" fill="#00e5ff">
+                  <animateMotion dur="2s" repeatCount="indefinite" path="M92,88 L268,88" />
+                </circle>
+
+                <rect x="16" y="52" width="90" height="72" rx="8" class="topo-node" />
+                <text x="61" y="78" text-anchor="middle" class="topo-label">Docker Net A</text>
+                <text x="61" y="96" text-anchor="middle" class="topo-sub">Peer Client</text>
+                <text x="61" y="112" text-anchor="middle" class="topo-ip">wg0 peer</text>
+
+                <rect x="136" y="64" width="88" height="48" rx="24" class="topo-node encrypted" />
+                <text x="180" y="85" text-anchor="middle" class="topo-label cyan">WireGuard</text>
+                <text x="180" y="101" text-anchor="middle" class="topo-ip">UDP / ChaCha20</text>
+
+                <rect x="254" y="52" width="90" height="72" rx="8" class="topo-node" />
+                <text x="299" y="78" text-anchor="middle" class="topo-label">VPN Gateway</text>
+                <text x="299" y="96" text-anchor="middle" class="topo-sub">iptables +</text>
+                <text x="299" y="112" text-anchor="middle" class="topo-ip">tcpdump</text>
+              </svg>
+              <div class="mini-cli mono">
+                <code>$ tcpdump -i eth0 udp port 51820 -n</code>
+                <span class="t-cyan">IP 172.18.0.2.51820 &gt; 172.18.0.3.51820: UDP, length 148</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card glass-panel reveal">
+            <div class="project-main">
+              <div class="project-meta mono">
+                <span class="project-id">LAB_03 // DIGITAL FORENSICS (DFIR)</span>
+                <span class="repo-link muted">FORENSIC CASE STUDY</span>
+              </div>
+
+              <h3>DFIR Mini Project: Detecting Windows Startup Persistence</h3>
+
+              <div class="tech-pills mono">
+                <span>Windows</span>
+                <span>Digital Forensics &amp; Incident Response (DFIR)</span>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Investigated Windows startup mechanisms that can be used to maintain system persistence.</li>
+                <li>Examined startup locations and persistence-related artifacts.</li>
+                <li>Practised identifying potentially suspicious startup entries through artifact analysis.</li>
+                <li>Applied foundational digital forensic investigation techniques.</li>
+              </ul>
+            </div>
+
+            <div class="project-visual">
+              <div class="visual-header mono">
+                <span>ARTIFACT TRIAGE // PERSISTENCE</span>
+                <span class="live-indicator amber">INVESTIGATING</span>
+              </div>
+              <div class="dfir-console mono" id="dfir-console">
+                <div class="dfir-tabs">
+                  <button type="button" class="dfir-tab active" data-artifact="registry">Registry Run Keys</button>
+                  <button type="button" class="dfir-tab" data-artifact="startup">Startup Folder</button>
+                  <button type="button" class="dfir-tab" data-artifact="tasks">Scheduled Tasks</button>
+                </div>
+                <div class="dfir-output" id="dfir-output">
+                  <div class="dfir-path">PATH: HKCU\Software\Microsoft\Windows\CurrentVersion\Run</div>
+                  <div class="dfir-entry ok">[BENIGN] OneDrive -&gt; %LocalAppData%\Microsoft\OneDrive\OneDrive.exe</div>
+                  <div class="dfir-entry alert">[FLAGGED] UpdaterSvc -&gt; %AppData%\Temp\svchost_upd.vbs (Unsigned / User Temp Path)</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS VAULT -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono">// 04. VERIFIED CREDENTIALS</span>
+          <h2 class="section-title">Certifications</h2>
+        </div>
+
+        <div class="certs-grid">
+          <div class="cert-card glass-panel reveal">
+            <span class="cert-issuer mono">NPTEL SWAYAM</span>
+            <h3>Cyber Security and Privacy</h3>
+            <span class="cert-status mono">VERIFIED // ACADEMIC</span>
+          </div>
+
+          <div class="cert-card glass-panel reveal" data-delay="60">
+            <span class="cert-issuer mono">FORTINET</span>
+            <h3>Network Fundamentals</h3>
+            <span class="cert-status mono">VERIFIED // NETWORKING</span>
+          </div>
+
+          <div class="cert-card glass-panel reveal" data-delay="120">
+            <span class="cert-issuer mono">IBM SKILLSBUILD</span>
+            <h3>Getting Started with Threat Intelligence and Hunting</h3>
+            <span class="cert-status mono">VERIFIED // THREAT HUNTING</span>
+          </div>
+
+          <div class="cert-card glass-panel reveal" data-delay="180">
+            <span class="cert-issuer mono">IBM SKILLSBUILD</span>
+            <h3>Cybersecurity Fundamentals</h3>
+            <span class="cert-status mono">VERIFIED // SECURITY</span>
+          </div>
+
+          <div class="cert-card glass-panel reveal" data-delay="240">
+            <span class="cert-issuer mono">EC-COUNCIL</span>
+            <h3>Introduction to Dark Web, Anonymity, and Cryptocurrency</h3>
+            <span class="cert-status mono">VERIFIED // OPSEC</span>
+          </div>
+
+          <div class="cert-card glass-panel reveal" data-delay="300">
+            <span class="cert-issuer mono">SIMPLILEARN SKILLUP</span>
+            <h3>Introduction to Cyber Security</h3>
+            <span class="cert-status mono">VERIFIED // FOUNDATION</span>
+          </div>
+
+          <div class="cert-card glass-panel reveal" data-delay="360">
+            <span class="cert-issuer mono">SWAYAM / UTTARAKHAND OPEN UNIVERSITY</span>
+            <h3>Introduction to Cyber Security</h3>
+            <span class="cert-status mono highlight">SCORE: 72% // CERTIFIED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & LANGUAGES -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono">// 05. ACADEMIC TIMELINE</span>
+          <h2 class="section-title">Education &amp; Languages</h2>
+        </div>
+
+        <div class="edu-lang-grid">
+          <div class="timeline reveal">
+            <div class="timeline-item glass-panel">
+              <div class="timeline-dot"></div>
+              <span class="timeline-date mono">EXPECTED 2027</span>
+              <h3>Bachelor of Science (B.Sc.) in Cyber Security</h3>
+              <p class="edu-inst">Indus University, Ahmedabad</p>
+              <p class="edu-desc">
+                Focused on network security, Linux system administration, firewall configuration,
+                VPN architectures, traffic inspection, and digital forensics.
+              </p>
+            </div>
+
+            <div class="timeline-item glass-panel">
+              <div class="timeline-dot"></div>
+              <span class="timeline-date mono">MARCH 2024</span>
+              <h3>Higher Secondary Certificate (HSC)</h3>
+              <p class="edu-inst">Tapovan Sanskarpith, Ahmedabad</p>
+              <p class="edu-desc">Completed higher secondary education prior to specialized cybersecurity studies.</p>
+            </div>
+          </div>
+
+          <div class="languages-panel glass-panel reveal" data-delay="120">
+            <h3 class="mono accent-cyan">&gt; COMMUNICATION PROTOCOLS</h3>
+            <p class="lang-intro">Fluent multilingual communication for collaborative security operations and incident reporting.</p>
+            <div class="lang-cards">
+              <div class="lang-item">
+                <span class="lang-code mono">GUJ</span>
+                <div>
+                  <strong>Gujarati</strong>
+                  <span class="lang-meta">Proficient</span>
+                </div>
+              </div>
+              <div class="lang-item">
+                <span class="lang-code mono">HIN</span>
+                <div>
+                  <strong>Hindi</strong>
+                  <span class="lang-meta">Proficient</span>
+                </div>
+              </div>
+              <div class="lang-item">
+                <span class="lang-code mono">ENG</span>
+                <div>
+                  <strong>English</strong>
+                  <span class="lang-meta">Technical &amp; Professional</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / ESTABLISH COMMS -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono">// 06. ENCRYPTED CHANNEL</span>
+          <h2 class="section-title">Establish Comms</h2>
+          <p class="section-subtitle">
+            Available for cybersecurity internships, SOC analyst trainee roles, and collaborative security lab projects.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-channels glass-panel reveal">
+            <h3 class="mono accent-green">&gt; DIRECT ENDPOINTS</h3>
+
+            <div class="endpoint-item">
+              <div>
+                <span class="endpoint-label mono">EMAIL_ADDRESS</span>
+                <a href="mailto:jainammm2312@gmail.com" class="endpoint-value">jainammm2312@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn mono" data-copy="jainammm2312@gmail.com">COPY</button>
+            </div>
+
+            <div class="endpoint-item">
+              <div>
+                <span class="endpoint-label mono">PHONE_LINE</span>
+                <a href="tel:+916353537903" class="endpoint-value">+91 6353537903</a>
+              </div>
+              <button type="button" class="copy-btn mono" data-copy="+91 6353537903">COPY</button>
+            </div>
+
+            <div class="endpoint-item">
+              <div>
+                <span class="endpoint-label mono">LINKEDIN</span>
+                <a
+                  href="https://www.linkedin.com/in/jainammmshah"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="endpoint-value"
+                >
+                  linkedin.com/in/jainammmshah ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="endpoint-item">
+              <div>
+                <span class="endpoint-label mono">GITHUB</span>
+                <a
+                  href="https://github.com/ALEX83-rgb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="endpoint-value"
+                >
+                  github.com/ALEX83-rgb ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="endpoint-item">
+              <div>
+                <span class="endpoint-label mono">LOCATION</span>
+                <span class="endpoint-value">Ahmedabad, Gujarat, India</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass-panel reveal" id="contact-form" data-delay="120">
+            <h3 class="mono accent-cyan">&gt; DISPATCH TRANSMISSION</h3>
+            <div class="form-group">
+              <label for="sender-name" class="mono">SENDER_NAME</label>
+              <input id="sender-name" name="name" type="text" placeholder="Recruiter / Security Lead" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-email" class="mono">RETURN_ADDRESS</label>
+              <input id="sender-email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-msg" class="mono">PAYLOAD_MESSAGE</label>
+              <textarea
+                id="sender-msg"
+                name="message"
+                rows="4"
+                placeholder="Share opportunity details, interview timing, or lab inquiry..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">
+              <span>Transmit via Mail Client</span>
+            </button>
+            <p class="form-note mono" id="form-feedback">Static-host ready: launches your default mail client with pre-formatted payload.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner mono">
+      <span>&copy; <span id="year">2026</span> JAINAM SHAH // ETHICAL HACKER &amp; CYBER SECURITY PORTFOLIO</span>
+      <a href="#top" class="back-top">[BACK_TO_TOP ↑]</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

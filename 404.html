@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 // Route Not Found | Jainam Shah</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .err-card {
+      max-width: 560px;
+      width: 100%;
+      padding: 36px;
+      text-align: center;
+    }
+    .err-code {
+      font-family: var(--font-mono);
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .err-msg {
+      color: var(--text-muted);
+      margin: 12px 0 24px;
+    }
+  </style>
+</head>
+<body>
+  <main class="err-card glass-panel">
+    <div class="panel-corner tl"></div>
+    <div class="panel-corner br"></div>
+    <p class="mono accent-cyan">// HTTP_STATUS</p>
+    <h1 class="err-code">404</h1>
+    <h2 class="mono">ROUTE_BLOCKED_OR_NOT_FOUND</h2>
+    <p class="err-msg">
+      The requested endpoint does not exist on this host or was filtered by policy.
+    </p>
+    <a href="/" class="btn btn-primary mono">cd ~/home</a>
+  </main>
+</body>
+</html>
