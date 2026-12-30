@@ -1,113 +1,89 @@
-/* Jainam Shah — Stark HUD (Marvel) & Stealth Dev Portfolio JS */
+/* Jainam Shah — Cinematic Scroll & Opening Choreography */
 
 (() => {
-  const htmlEl = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 0. Spider-Man Full Opening Animation (Swing -> Land -> THWIP -> Pull Open)
-  const introEl = document.getElementById("spidey-intro");
-  const introStatus = document.getElementById("intro-status");
+  // 1. Cinematic Opening Preloader (0% -> 100% -> Split Curtain Wipe)
+  const introEl = document.getElementById("cinematic-intro");
+  const introBar = document.getElementById("intro-bar");
+  const introCounter = document.getElementById("intro-counter");
   const skipBtn = document.getElementById("skip-intro");
   const replayBtn = document.getElementById("replay-intro");
+  let rafId = null;
   let introTimers = [];
 
-  function clearIntroTimers() {
+  function clearIntro() {
+    if (rafId) cancelAnimationFrame(rafId);
     introTimers.forEach((t) => clearTimeout(t));
     introTimers = [];
   }
 
   function finishIntro() {
-    clearIntroTimers();
-    if (!introEl) return;
-    introEl.classList.add("done");
+    clearIntro();
+    if (introEl) introEl.classList.add("done");
     document.body.classList.remove("intro-lock");
+    document.body.classList.add("hero-ready");
   }
 
-  function playSpideyIntro() {
-    if (!introEl) return;
+  function playIntro() {
+    if (!introEl) {
+      document.body.classList.add("hero-ready");
+      return;
+    }
     if (reduceMotion) {
       finishIntro();
       return;
     }
-    clearIntroTimers();
-    introEl.classList.remove("done", "swing", "shoot", "open");
+    clearIntro();
+    document.body.classList.remove("hero-ready");
     document.body.classList.add("intro-lock");
-    if (introStatus) introStatus.textContent = "SPIDER-SENSE TINGLING...";
+    introEl.classList.remove("done", "open", "playing");
+    if (introBar) introBar.style.width = "0%";
+    if (introCounter) introCounter.textContent = "00%";
 
-    // Force reflow so replaying restarts CSS animations cleanly
     void introEl.offsetWidth;
+    introEl.classList.add("playing");
 
-    introTimers.push(
-      setTimeout(() => {
-        introEl.classList.add("swing");
-        if (introStatus) introStatus.textContent = "INCOMING SWING...";
-      }, 120)
-    );
+    const duration = 1850;
+    const start = performance.now();
 
-    introTimers.push(
-      setTimeout(() => {
-        introEl.classList.add("shoot");
-        if (introStatus) introStatus.textContent = "LOCKING WEBS TO VAULT...";
-      }, 1480)
-    );
+    function step(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const pct = Math.round(eased * 100);
+      if (introBar) introBar.style.width = `${pct}%`;
+      if (introCounter) introCounter.textContent = `${String(pct).padStart(2, "0")}%`;
 
-    introTimers.push(
-      setTimeout(() => {
-        introEl.classList.add("open");
-        if (introStatus) introStatus.textContent = "PORTFOLIO UNLOCKED!";
-      }, 2280)
-    );
-
-    introTimers.push(
-      setTimeout(() => {
-        finishIntro();
-      }, 3350)
-    );
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        introTimers.push(
+          setTimeout(() => {
+            introEl.classList.add("open");
+            document.body.classList.add("hero-ready");
+          }, 160)
+        );
+        introTimers.push(setTimeout(finishIntro, 1080));
+      }
+    }
+    rafId = requestAnimationFrame(step);
   }
 
   if (skipBtn) skipBtn.addEventListener("click", finishIntro);
-  if (replayBtn) replayBtn.addEventListener("click", playSpideyIntro);
-  playSpideyIntro();
+  if (replayBtn) replayBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    playIntro();
+  });
+  playIntro();
 
-  // 1. Theme Switcher (Stark HUD <-> Stealth Dev)
-  const themeBtn = document.getElementById("theme-toggle");
-  const themeLabel = document.getElementById("theme-label");
-  const savedTheme = localStorage.getItem("js_portfolio_theme") || "stark";
-  htmlEl.setAttribute("data-theme", savedTheme);
-  if (themeLabel) themeLabel.textContent = savedTheme === "stark" ? "STARK HUD" : "STEALTH DEV";
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = htmlEl.getAttribute("data-theme") === "stark" ? "stealth" : "stark";
-      htmlEl.setAttribute("data-theme", next);
-      localStorage.setItem("js_portfolio_theme", next);
-      if (themeLabel) themeLabel.textContent = next === "stark" ? "STARK HUD" : "STEALTH DEV";
-      showToast(next === "stark" ? "STARK HUD Engaged — Mark LXXXV Online" : "Stealth Dev Mode Enabled");
-    });
-  }
-
-  // 2. Interactive Arc Reactor Pulse
-  const reactorStage = document.getElementById("reactor-stage");
-  const reactorStatus = document.getElementById("reactor-status");
-  if (reactorStage && reactorStatus) {
-    reactorStage.addEventListener("click", () => {
-      reactorStage.classList.add("pulse-burst");
-      reactorStatus.textContent = "OVERDRIVE";
-      showToast("Arc Reactor Surge: 400% Capacity (Just kidding — stay least-privilege)");
-      setTimeout(() => {
-        reactorStage.classList.remove("pulse-burst");
-        reactorStatus.textContent = "ONLINE";
-      }, 950);
-    });
-  }
-
-  // 3. Typing Role Animation
+  // 2. Typing Role Effect
   const roles = [
-    "cloud-security-aws",
-    "network-defense-ops",
-    "wireguard-vpn-labs",
-    "lanwatch-encrypted",
-    "dfir-artifact-analysis"
+    "AWS Cloud Security",
+    "Network Defense & iptables",
+    "WireGuard VPN Labs",
+    "LanWatch — Encrypted Tooling",
+    "Digital Forensics (DFIR)"
   ];
   const roleEl = document.getElementById("role-typed");
   let roleIdx = 0;
@@ -123,157 +99,95 @@
       if (charIdx === 0) {
         deleting = false;
         roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tickRole, 250);
+        setTimeout(tickRole, 260);
         return;
       }
-      setTimeout(tickRole, 38);
+      setTimeout(tickRole, 34);
     } else {
       charIdx++;
       roleEl.textContent = current.slice(0, charIdx);
       if (charIdx === current.length) {
         deleting = true;
-        setTimeout(tickRole, 1800);
+        setTimeout(tickRole, 1900);
         return;
       }
-      setTimeout(tickRole, 70);
+      setTimeout(tickRole, 66);
     }
   }
-  setTimeout(tickRole, 1500);
+  setTimeout(tickRole, 2200);
 
-  // 4. Interactive J.A.R.V.I.S. Console
-  const termOutput = document.getElementById("terminal-output");
-  const termForm = document.getElementById("terminal-form");
-  const termInput = document.getElementById("terminal-input");
-  const cmdChips = document.querySelectorAll(".chip[data-cmd]");
+  // 3. Scroll-Linked Parallax + Progress Bar + Active Rail/Nav
+  const progressBar = document.getElementById("scroll-progress");
+  const heroImg = document.getElementById("hero-img");
+  const navbar = document.getElementById("navbar");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const railDots = document.querySelectorAll(".rail-dot");
+  const sections = document.querySelectorAll("section[id]");
 
-  const COMMANDS = {
-    help: () => `
-      Available protocols:<br>
-      <span class="cmd-hint">whoami</span> &nbsp;&nbsp;&nbsp;&nbsp;— agent dossier<br>
-      <span class="cmd-hint">skills</span> &nbsp;&nbsp;&nbsp;&nbsp;— tactical arsenal<br>
-      <span class="cmd-hint">projects</span> &nbsp;&nbsp;— 4 deployed security labs<br>
-      <span class="cmd-hint">certs</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— verified clearances<br>
-      <span class="cmd-hint">contact</span> &nbsp;&nbsp;&nbsp;— comms channels<br>
-      <span class="cmd-hint">resume</span> &nbsp;&nbsp;&nbsp;&nbsp;— download PDF dossier<br>
-      <span class="cmd-hint">jarvis</span> &nbsp;&nbsp;&nbsp;&nbsp;— AI status greeting<br>
-      <span class="cmd-hint">arc</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— reactor diagnostics<br>
-      <span class="cmd-hint">avengers</span> &nbsp;&nbsp;— initiative check<br>
-      <span class="cmd-hint">clear</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— wipe console
-    `,
-    whoami: () => `
-      <strong>Jainam Shah</strong> — B.Sc. Cyber Security @ Indus University ('27)<br>
-      Base: Ahmedabad, Gujarat, India<br>
-      Specialty: AWS Cloud Sec &bull; Network Sec &bull; LanWatch &bull; DFIR
-    `,
-    jarvis: () => `
-      At your service. All defensive subroutines are nominal.<br>
-      Firewall: <span class="cmd-hint">ACTIVE</span> &bull; IAM Least-Privilege: <span class="cmd-hint">ENFORCED</span> &bull; Coffee: <span class="cmd-hint">NEEDED</span>
-    `,
-    arc: () => `
-      Core: MK-85 Clean Energy Unit &bull; Output: 8 GJ/s<br>
-      Status: <span class="cmd-hint">NOMINAL (100%)</span> &bull; Encryption: AES-128-CBC + HMAC-SHA256
-    `,
-    avengers: () => `
-      <em>"Sometimes you gotta run before you can walk."</em> — Tony Stark<br>
-      Ready for Cloud Security, Network Security &amp; SOC/DFIR missions.
-    `,
-    stark: () => `
-      Stark Industries style HUD active. Toggle <strong>STARK HUD / STEALTH DEV</strong> in the top bar anytime.
-    `,
-    skills: () => `
-      AWS: EC2, S3, IAM, VPC, Lambda, RDS, Route 53, Security Hub, GuardDuty<br>
-      Audit/Red: Pacu, CloudGoat, Prowler, PMapper, Stratus Red Team, TruffleHog<br>
-      Network: Linux CLI, iptables, WireGuard, Wireshark, tcpdump, Docker, Terraform<br>
-      Code: Python, JSON, YAML
-    `,
-    projects: () => `
-      01. Linux Network Namespaces Lab — <a href="https://github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab" target="_blank" rel="noopener">GitHub ↗</a><br>
-      02. WireGuard VPN Gateway Lab — <a href="https://github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab" target="_blank" rel="noopener">GitHub ↗</a><br>
-      03. DFIR Mini Project: Windows Startup Persistence<br>
-      04. LanWatch — Consent-Based LAN Monitoring Tool (Python, AES-128 + HMAC)
-    `,
-    certs: () => `
-      &bull; Cyber Security and Privacy — NPTEL SWAYAM<br>
-      &bull; Network Fundamentals — Fortinet<br>
-      &bull; Threat Intelligence and Hunting — IBM SkillsBuild<br>
-      &bull; Cybersecurity Fundamentals — IBM SkillsBuild<br>
-      &bull; Dark Web, Anonymity &amp; Cryptocurrency — EC-Council<br>
-      &bull; Intro to Cyber Security — Simplilearn SkillUp<br>
-      &bull; Intro to Cyber Security — SWAYAM / UOU (72%)
-    `,
-    contact: () => `
-      Email: <a href="mailto:jainammm2312@gmail.com">jainammm2312@gmail.com</a><br>
-      GitHub: <a href="https://github.com/ALEX83-rgb" target="_blank" rel="noopener">github.com/ALEX83-rgb</a><br>
-      LinkedIn: <a href="https://linkedin.com/in/jainammmshah" target="_blank" rel="noopener">linkedin.com/in/jainammmshah</a><br>
-      Web: jainamprotfolio.website
-    `,
-    resume: () => {
-      const link = document.createElement("a");
-      link.href = "assets/Jainam_Shah_Resume.pdf";
-      link.download = "Jainam_Shah_Resume.pdf";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      showToast("Downloading Jainam_Shah_Resume.pdf");
-      return `Transmitting <strong>Jainam_Shah_Resume.pdf</strong>...`;
-    },
-    ls: () => `dossier/ &nbsp; arsenal/ &nbsp; protocols/ &nbsp; clearance/ &nbsp; comms/ &nbsp; Jainam_Shah_Resume.pdf`
-  };
+  function onScroll() {
+    const sy = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && maxScroll > 0) {
+      progressBar.style.width = `${(sy / maxScroll) * 100}%`;
+    }
+    if (navbar) navbar.classList.toggle("scrolled", sy > 36);
 
-  function runCommand(raw) {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-
-    if (cmd === "clear") {
-      termOutput.innerHTML = `<div class="term-line muted">Console cleared. Type <span class="cmd-hint">help</span> or <span class="cmd-hint">jarvis</span>.</div>`;
-      return;
+    if (heroImg && !reduceMotion && sy < window.innerHeight * 1.2) {
+      const yShift = sy * 0.16;
+      const scale = 1.03 + sy * 0.00018;
+      heroImg.style.transform = `translate3d(0, ${yShift}px, 0) scale(${scale})`;
     }
 
-    const entry = document.createElement("div");
-    entry.className = "term-entry";
-    entry.innerHTML = `<span class="term-prompt">jarvis:~$</span> <span class="term-cmd">${escapeHtml(raw.trim())}</span>`;
-    termOutput.appendChild(entry);
+    let current = "top";
+    sections.forEach((sec) => {
+      if (sy >= sec.offsetTop - 220) current = sec.id;
+    });
+    navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${current}`));
+    railDots.forEach((d) => d.classList.toggle("active", d.dataset.section === current));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-    const handler = COMMANDS[cmd];
-    if (handler) {
-      const resp = document.createElement("div");
-      resp.className = "term-response";
-      resp.innerHTML = handler();
-      termOutput.appendChild(resp);
-    } else {
-      const err = document.createElement("div");
-      err.className = "term-err";
-      err.textContent = `unknown protocol: ${cmd}. Try 'help' or 'jarvis'.`;
-      termOutput.appendChild(err);
-    }
-
-    termOutput.scrollTop = termOutput.scrollHeight;
+  // 4. Staggered Scroll Reveals (IntersectionObserver)
+  const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach((el, idx) => {
+      if (el.classList.contains("skill-card") || el.classList.contains("cert-card")) {
+        el.style.transitionDelay = `${(idx % 3) * 65}ms`;
+      }
+      observer.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add("visible"));
   }
 
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  if (termForm && termInput) {
-    termForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      runCommand(termInput.value);
-      termInput.value = "";
+  // 5. Subtle 3D Tilt on Project Cards
+  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${-y * 4.5}deg) rotateY(${x * 5}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
     });
   }
 
-  cmdChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      runCommand(chip.dataset.cmd);
-      if (termInput) termInput.focus();
-    });
-  });
-
-  // 5. Skills Filter
+  // 6. Skills Filter
   const filterBtns = document.querySelectorAll(".filter-btn");
   const skillCards = document.querySelectorAll(".skill-card");
 
@@ -295,75 +209,135 @@
     });
   });
 
-  // 6. Copy to clipboard + Toast
+  // 7. Interactive Terminal
+  const termOutput = document.getElementById("terminal-output");
+  const termForm = document.getElementById("terminal-form");
+  const termInput = document.getElementById("terminal-input");
+
+  const COMMANDS = {
+    help: () => `
+      Commands: <span class="term-hi">whoami</span>, <span class="term-hi">skills</span>,
+      <span class="term-hi">projects</span>, <span class="term-hi">certs</span>,
+      <span class="term-hi">contact</span>, <span class="term-hi">resume</span>,
+      <span class="term-hi">clear</span>
+    `,
+    whoami: () => `
+      <strong>Jainam Shah</strong> — B.Sc. Cyber Security @ Indus University ('27)<br>
+      Location: Ahmedabad, Gujarat, India<br>
+      Focus: AWS Cloud Security &bull; Network Security &bull; LanWatch &bull; DFIR
+    `,
+    skills: () => `
+      AWS: EC2, S3, IAM, VPC, Lambda, RDS, Route 53, Security Hub, GuardDuty<br>
+      Security: Pacu, CloudGoat, Prowler, PMapper, Stratus Red Team, TruffleHog<br>
+      Network/OS: Linux CLI, iptables, WireGuard, Wireshark, tcpdump, Docker, Terraform<br>
+      Code: Python, JSON, YAML
+    `,
+    projects: () => `
+      01. Linux Network Namespaces Lab — <a href="https://github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab" target="_blank" rel="noopener">GitHub ↗</a><br>
+      02. WireGuard VPN Gateway Lab — <a href="https://github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab" target="_blank" rel="noopener">GitHub ↗</a><br>
+      03. DFIR Mini Project: Windows Startup Persistence<br>
+      04. LanWatch — Consent-Based LAN Monitoring Tool (Python, AES-128 + HMAC)
+    `,
+    certs: () => `
+      &bull; Cyber Security and Privacy — NPTEL SWAYAM<br>
+      &bull; Network Fundamentals — Fortinet<br>
+      &bull; Threat Intelligence and Hunting — IBM SkillsBuild<br>
+      &bull; Cybersecurity Fundamentals — IBM SkillsBuild<br>
+      &bull; Dark Web, Anonymity &amp; Cryptocurrency — EC-Council<br>
+      &bull; Intro to Cyber Security — Simplilearn SkillUp<br>
+      &bull; Intro to Cyber Security — SWAYAM / UOU (72%)
+    `,
+    contact: () => `
+      Email: <a href="mailto:jainammm2312@gmail.com">jainammm2312@gmail.com</a><br>
+      GitHub: <a href="https://github.com/ALEX83-rgb" target="_blank" rel="noopener">github.com/ALEX83-rgb</a><br>
+      LinkedIn: <a href="https://linkedin.com/in/jainammmshah" target="_blank" rel="noopener">linkedin.com/in/jainammmshah</a><br>
+      Site: jainamprotfolio.website
+    `,
+    resume: () => {
+      const a = document.createElement("a");
+      a.href = "assets/Jainam_Shah_Resume.pdf";
+      a.download = "Jainam_Shah_Resume.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Downloading Jainam_Shah_Resume.pdf");
+      return `Downloading <strong>Jainam_Shah_Resume.pdf</strong>...`;
+    }
+  };
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function runCommand(raw) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd || !termOutput) return;
+    if (cmd === "clear") {
+      termOutput.innerHTML = `<div class="term-muted">Cleared. Type <span class="term-hi">help</span> to continue.</div>`;
+      return;
+    }
+    const entry = document.createElement("div");
+    entry.className = "term-entry";
+    entry.innerHTML = `<span class="term-prompt">jainam@sec:~$</span> ${escapeHtml(raw.trim())}`;
+    termOutput.appendChild(entry);
+
+    if (COMMANDS[cmd]) {
+      const resp = document.createElement("div");
+      resp.className = "term-resp";
+      resp.innerHTML = COMMANDS[cmd]();
+      termOutput.appendChild(resp);
+    } else {
+      const err = document.createElement("div");
+      err.className = "term-err";
+      err.textContent = `command not found: ${cmd}. Try 'help'.`;
+      termOutput.appendChild(err);
+    }
+    termOutput.scrollTop = termOutput.scrollHeight;
+  }
+
+  if (termForm && termInput) {
+    termForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCommand(termInput.value);
+      termInput.value = "";
+    });
+  }
+
+  document.querySelectorAll(".chip[data-cmd]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      runCommand(chip.dataset.cmd);
+      if (termInput) termInput.focus();
+    });
+  });
+
+  // 8. Copy + Toast
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
-
   function showToast(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
   }
 
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const text = btn.dataset.copy;
       try {
-        await navigator.clipboard.writeText(text);
-        showToast("Copied to clipboard!");
+        await navigator.clipboard.writeText(btn.dataset.copy);
       } catch {
         const ta = document.createElement("textarea");
-        ta.value = text;
+        ta.value = btn.dataset.copy;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
         ta.remove();
-        showToast("Copied to clipboard!");
       }
+      showToast("Copied to clipboard!");
     });
   });
 
-  // 7. Scroll Reveal + Active Nav + Mobile Menu
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("visible"));
-  }
-
-  const navbar = document.getElementById("navbar");
-  const navLinks = document.querySelectorAll(".nav-link");
-  const sections = document.querySelectorAll("section[id]");
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 24);
-      let current = "";
-      sections.forEach((sec) => {
-        const top = sec.offsetTop - 130;
-        if (window.scrollY >= top) current = sec.getAttribute("id");
-      });
-      navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
-      });
-    },
-    { passive: true }
-  );
-
+  // 9. Mobile Menu
   const menuToggle = document.getElementById("menu-toggle");
   const navMenu = document.getElementById("nav-links");
   if (menuToggle && navMenu) {
@@ -379,7 +353,7 @@
     });
   }
 
-  // 8. Live IST Clock
+  // 10. Live IST Clock
   const clockEl = document.getElementById("live-clock");
   function updateClock() {
     if (!clockEl) return;
@@ -398,85 +372,4 @@
   }
   updateClock();
   setInterval(updateClock, 1000);
-
-  // 9. Interactive HUD Network Node Canvas
-  const canvas = document.getElementById("network-canvas");
-  if (canvas && !reduceMotion) {
-    const ctx = canvas.getContext("2d");
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-    const nodeCount = Math.min(56, Math.floor((width * height) / 25000));
-    const nodes = Array.from({ length: nodeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.36,
-      vy: (Math.random() - 0.5) * 0.36,
-      r: Math.random() * 1.4 + 1
-    }));
-    const mouse = { x: -9999, y: -9999 };
-
-    window.addEventListener(
-      "resize",
-      () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "mousemove",
-      (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      },
-      { passive: true }
-    );
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      const isStark = htmlEl.getAttribute("data-theme") === "stark";
-      const nodeColor = isStark ? "rgba(0, 229, 255, 0.6)" : "rgba(52, 211, 153, 0.55)";
-      const lineRGB = isStark ? "0, 229, 255" : "34, 211, 238";
-      const mouseRGB = isStark ? "245, 176, 65" : "16, 185, 129";
-
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = nodeColor;
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 135) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(${lineRGB}, ${(1 - dist / 135) * 0.14})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-
-        const mdist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (mdist < 160) {
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(${mouseRGB}, ${(1 - mdist / 160) * 0.28})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
-  }
 })();
