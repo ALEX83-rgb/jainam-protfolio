@@ -72,7 +72,8 @@
     projects: () => `
       01. Linux Network Namespaces &amp; Enterprise Routing Lab — <a href="https://github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab" target="_blank" rel="noopener">GitHub ↗</a><br>
       02. Containerized WireGuard VPN Gateway Lab — <a href="https://github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab" target="_blank" rel="noopener">GitHub ↗</a><br>
-      03. DFIR Mini Project: Windows Startup Persistence
+      03. DFIR Mini Project: Windows Startup Persistence<br>
+      04. LanWatch — Consent-Based LAN Monitoring Tool (Python, AES-128 + HMAC)
     `,
     certs: () => `
       &bull; Cyber Security and Privacy — NPTEL SWAYAM<br>

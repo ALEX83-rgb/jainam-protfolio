@@ -97,7 +97,7 @@
         <!-- Quick metrics strip -->
         <div class="metrics-strip reveal">
           <div class="metric">
-            <span class="metric-value">03</span>
+            <span class="metric-value">04</span>
             <span class="metric-label">Hands-On Labs</span>
           </div>
           <div class="metric-divider"></div>
@@ -483,7 +483,7 @@
         </article>
 
         <!-- Project 3 -->
-        <article class="glass-card project-card project-card-wide reveal">
+        <article class="glass-card project-card reveal">
           <div class="project-top">
             <span class="project-num">LAB_03</span>
             <span class="status-tag">DFIR Mini Project</span>
@@ -495,24 +495,45 @@
             focusing on structured forensic artifact examination.
           </p>
 
-          <div class="wide-bullets-grid">
-            <ul class="project-bullets">
-              <li>Investigated common Windows startup mechanisms leveraged to maintain unauthorized system persistence.</li>
-              <li>Examined startup locations and persistence-related forensic artifacts across the host environment.</li>
-              <li>Identified potentially suspicious startup entries through structured artifact analysis and foundational DFIR techniques.</li>
-            </ul>
-            <div class="artifact-box">
-              <div class="artifact-box-title">// artifact_checklist</div>
-              <div><span class="check">[✓]</span> Registry Run / RunOnce keys</div>
-              <div><span class="check">[✓]</span> Startup folder entries</div>
-              <div><span class="check">[✓]</span> Scheduled persistence indicators</div>
-              <div><span class="check">[✓]</span> Host triage &amp; anomaly review</div>
-            </div>
-          </div>
+          <ul class="project-bullets">
+            <li>Investigated common Windows startup mechanisms leveraged to maintain unauthorized system persistence.</li>
+            <li>Examined startup locations and persistence-related forensic artifacts across the host environment.</li>
+            <li>Identified potentially suspicious startup entries through structured artifact analysis and foundational DFIR techniques.</li>
+          </ul>
+
+          <div class="ascii-diagram" aria-hidden="true">[Host] ──► [Run Keys / Startup / Tasks] ──► [DFIR Triage]</div>
 
           <div class="project-footer">
             <div class="tech-stack">
               <span>Windows</span><span>DFIR</span><span>Artifact Analysis</span><span>Persistence Detection</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="glass-card project-card reveal">
+          <div class="project-top">
+            <span class="project-num">LAB_04</span>
+            <span class="status-tag">Security Tool</span>
+          </div>
+
+          <h3>LanWatch — Consent-Based LAN Monitoring Tool</h3>
+          <p class="project-summary">
+            Built a transparent, privacy-first Windows monitoring tool over local Wi-Fi featuring encrypted agent-to-admin
+            telemetry, expiring pairing codes, and explicit user consent controls.
+          </p>
+
+          <ul class="project-bullets">
+            <li>Encrypted LAN traffic using <code>AES-128-CBC</code> + <code>HMAC-SHA256</code> with per-device keys issued on pairing.</li>
+            <li>Implemented 6-digit pairing codes (5-min / 5-try expiry) with instant Pause, Resume, and Revoke controls.</li>
+            <li>Bound the Flask admin dashboard strictly to <code>127.0.0.1</code> with no stealth collection and a visible agent banner.</li>
+          </ul>
+
+          <div class="ascii-diagram" aria-hidden="true">[Agent UI] ══ AES-128 + HMAC (:8443) ══ [Admin 127.0.0.1]</div>
+
+          <div class="project-footer">
+            <div class="tech-stack">
+              <span>Python</span><span>Flask</span><span>Cryptography</span><span>CustomTkinter</span><span>psutil</span>
             </div>
           </div>
         </article>
