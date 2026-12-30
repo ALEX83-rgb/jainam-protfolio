@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jainam Shah — Cloud Security, Network Security &amp; DFIR</title>
+  <meta name="description" content="Jainam Shah — B.Sc. Cyber Security student at Indus University. AWS Cloud Security, Network Security, WireGuard VPN, LanWatch &amp; DFIR." />
+  <meta property="og:title" content="Jainam Shah — Cyber Security Portfolio" />
+  <meta property="og:description" content="AWS Cloud Security • Network Security • WireGuard VPN • LanWatch • DFIR" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#06070c" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Right-side floating section rail -->
+  <nav class="section-rail" aria-label="Section progress">
+    <a href="#top" class="rail-dot active" data-section="top" title="Home"><span>00</span></a>
+    <a href="#about" class="rail-dot" data-section="about" title="About"><span>01</span></a>
+    <a href="#skills" class="rail-dot" data-section="skills" title="Skills"><span>02</span></a>
+    <a href="#projects" class="rail-dot" data-section="projects" title="Projects"><span>03</span></a>
+    <a href="#console" class="rail-dot" data-section="console" title="Terminal"><span>04</span></a>
+    <a href="#certs" class="rail-dot" data-section="certs" title="Certifications"><span>05</span></a>
+    <a href="#contact" class="rail-dot" data-section="contact" title="Contact"><span>06</span></a>
+  </nav>
+
+  <!-- Cinematic Opening Preloader -->
+  <div id="cinematic-intro" class="cinematic-intro" role="dialog" aria-label="Opening animation">
+    <div class="intro-curtain intro-curtain-left" aria-hidden="true"></div>
+    <div class="intro-curtain intro-curtain-right" aria-hidden="true"></div>
+
+    <div class="intro-center">
+      <div class="intro-hero-frame" aria-hidden="true">
+        <img src="assets/hero-spidey.jpg" alt="" class="intro-hero-img" />
+        <div class="intro-hero-vignette"></div>
+      </div>
+
+      <div class="intro-meta">
+        <div class="intro-eyebrow">
+          <span class="red-dot"></span>
+          <span>PORTFOLIO INITIALIZING</span>
+        </div>
+        <div class="intro-name">JAINAM SHAH</div>
+        <div class="intro-bar-wrap">
+          <div class="intro-bar" id="intro-bar"></div>
+        </div>
+        <div class="intro-counter" id="intro-counter">00%</div>
+      </div>
+    </div>
+
+    <button type="button" id="skip-intro" class="skip-intro-btn">Skip Intro &rarr;</button>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Sleek Dark Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Jainam Shah Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>JAINAM<span class="brand-accent">.SEC</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#console" class="nav-link">Terminal</a>
+        <a href="#certs" class="nav-link">Certs</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="replay-btn" id="replay-intro" title="Replay cinematic opening" aria-label="Replay intro">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Intro</span>
+        </button>
+        <a href="assets/Jainam_Shah_Resume.pdf" download="Jainam_Shah_Resume.pdf" class="nav-cta">
+          Resume
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Bleed Cinematic Hero -->
+    <section class="hero" id="top">
+      <!-- Parallax Hero Visual -->
+      <div class="hero-media" id="hero-media" aria-hidden="true">
+        <img src="assets/hero-spidey.jpg" alt="" class="hero-img" id="hero-img" />
+        <div class="hero-gradient-left"></div>
+        <div class="hero-gradient-bottom"></div>
+        <div class="hero-diagonal-glow"></div>
+      </div>
+
+      <div class="section-container hero-inner">
+        <div class="hero-content">
+          <div class="hero-pill hero-anim" style="--delay: 0.05s">
+            <span class="pulse-red"></span>
+            <span>OPEN TO OPPORTUNITIES &bull; AHMEDABAD, IN</span>
+          </div>
+
+          <p class="hero-eyebrow hero-anim" style="--delay: 0.14s">
+            B.SC. CYBER SECURITY &bull; INDUS UNIVERSITY '27
+          </p>
+
+          <h1 class="hero-title hero-anim" style="--delay: 0.22s">
+            JAINAM<br />
+            <span class="title-outline">SHAH</span>
+          </h1>
+
+          <div class="hero-role hero-anim" style="--delay: 0.32s" aria-live="polite">
+            <span class="role-slash">//</span>
+            <span class="role-typed" id="role-typed">AWS Cloud Security</span><span class="typing-caret">|</span>
+          </div>
+
+          <p class="hero-desc hero-anim" style="--delay: 0.4s">
+            Building resilient cloud defenses, encrypted LAN tools, and Linux network labs.
+            Focused on <strong>AWS IAM hardening</strong>, <strong>WireGuard VPNs</strong>,
+            <strong>LanWatch</strong>, and <strong>Digital Forensics (DFIR)</strong>.
+          </p>
+
+          <div class="hero-cta hero-anim" style="--delay: 0.48s">
+            <a href="#projects" class="btn btn-crimson">
+              Explore Labs
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="assets/Jainam_Shah_Resume.pdf" download="Jainam_Shah_Resume.pdf" class="btn btn-pill-outline">
+              Download Resume
+            </a>
+          </div>
+
+          <div class="hero-socials hero-anim" style="--delay: 0.56s">
+            <a href="https://github.com/ALEX83-rgb" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+              <span>GitHub</span>
+            </a>
+            <span class="dot-sep">&bull;</span>
+            <a href="https://linkedin.com/in/jainammmshah" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <span class="dot-sep">&bull;</span>
+            <a href="mailto:jainammm2312@gmail.com">
+              <span>jainammm2312@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll down cue -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+        <span class="scroll-line"></span>
+        <span>SCROLL</span>
+      </a>
+    </section>
+
+    <!-- Metrics Ribbon -->
+    <div class="metrics-ribbon">
+      <div class="section-container metrics-row">
+        <div class="metric reveal">
+          <span class="metric-num" data-count="4">04</span>
+          <span class="metric-label">Security Labs &amp; Tools</span>
+        </div>
+        <div class="metric reveal">
+          <span class="metric-num" data-count="7">07</span>
+          <span class="metric-label">Certifications</span>
+        </div>
+        <div class="metric reveal">
+          <span class="metric-num">AWS</span>
+          <span class="metric-label">Cloud &amp; IAM Focus</span>
+        </div>
+        <div class="metric reveal">
+          <span class="metric-num">2027</span>
+          <span class="metric-label">B.Sc. Cyber Security</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01. About & Education -->
+    <section id="about" class="section-container section-pad">
+      <div class="section-header reveal">
+        <span class="section-tag">01 — DOSSIER</span>
+        <h2 class="section-title">About &amp; Education</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel reveal-left">
+          <p class="lead">
+            B.Sc. Cyber Security student at <strong>Indus University, Ahmedabad</strong> (expected 2027) with hands-on
+            experience in network security, Linux administration, firewall configuration, VPN technologies, digital
+            forensics, and AWS cloud security.
+          </p>
+          <p class="body-text">
+            Skilled in packet analysis, IAM hardening, security auditing, misconfiguration assessment, and privilege
+            escalation testing using <code>Wireshark</code>, <code>tcpdump</code>, <code>Docker</code>,
+            <code>WireGuard</code>, <code>Terraform</code> labs, and AWS security tools.
+          </p>
+          <div class="goal-strip">
+            <span class="red-accent">▸</span>
+            Seeking an entry-level cybersecurity, network security, or cloud security opportunity to apply practical
+            skills and contribute to security operations.
+          </div>
+          <div class="lang-row">
+            <span class="muted-label">Languages:</span>
+            <span class="chip-tag">Gujarati</span>
+            <span class="chip-tag">Hindi</span>
+            <span class="chip-tag">English</span>
+          </div>
+        </div>
+
+        <div class="timeline reveal-right">
+          <div class="timeline-card">
+            <div class="tl-item">
+              <div class="tl-marker active"></div>
+              <div class="tl-top">
+                <span class="tl-date">Expected 2027</span>
+                <span class="tl-pill">CURRENT</span>
+              </div>
+              <h3>Bachelor of Science (B.Sc.) in Cyber Security</h3>
+              <p class="tl-org">Indus University, Ahmedabad</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-marker"></div>
+              <div class="tl-top">
+                <span class="tl-date">March 2024</span>
+              </div>
+              <h3>Higher Secondary Certificate (HSC)</h3>
+              <p class="tl-org">Tapovan Sanskarpith, Ahmedabad</p>
+            </div>
+          </div>
+
+          <div class="focus-panel">
+            <span class="muted-label">Core Focus</span>
+            <div class="focus-pills">
+              <span>AWS Security Hub</span>
+              <span>IAM Hardening</span>
+              <span>WireGuard VPN</span>
+              <span>LanWatch</span>
+              <span>Linux Namespaces</span>
+              <span>iptables</span>
+              <span>CloudGoat</span>
+              <span>Pacu</span>
+              <span>DFIR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Technical Skills -->
+    <section id="skills" class="section-container section-pad">
+      <div class="section-header reveal">
+        <span class="section-tag">02 — ARSENAL</span>
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-sub">Filter by domain to inspect cloud services, networking protocols, and offensive tooling.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter skills">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (9)</button>
+        <button class="filter-btn" data-filter="cloud" role="tab" aria-selected="false">AWS &amp; Cloud</button>
+        <button class="filter-btn" data-filter="security" role="tab" aria-selected="false">Security &amp; IAM</button>
+        <button class="filter-btn" data-filter="network" role="tab" aria-selected="false">Networking</button>
+        <button class="filter-btn" data-filter="devsecops" role="tab" aria-selected="false">DevSecOps &amp; IaC</button>
+        <button class="filter-btn" data-filter="offensive" role="tab" aria-selected="false">Offensive &amp; DFIR</button>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <article class="skill-card reveal" data-category="cloud">
+          <div class="skill-head"><span class="skill-code">01</span><h3>Cloud Platform (AWS)</h3></div>
+          <div class="tag-cloud">
+            <span>EC2</span><span>S3</span><span>IAM</span><span>VPC</span><span>EBS</span><span>EFS</span>
+            <span>Lambda</span><span>RDS</span><span>DynamoDB</span><span>API Gateway</span><span>Route 53</span>
+            <span>CloudFront</span><span>Global Accelerator</span><span>EventBridge</span><span>AWS Backup</span>
+            <span>Athena</span><span>Glue</span><span>Organizations</span><span>SSM</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="security">
+          <div class="skill-head"><span class="skill-code">02</span><h3>Cloud Security &amp; IAM</h3></div>
+          <div class="tag-cloud">
+            <span>IAM Policies</span><span>Least Privilege</span><span>MFA</span><span>AWS STS</span>
+            <span>Federation &amp; SSO</span><span>Permissions Boundaries</span><span>IMDSv2</span>
+            <span>Security Hub</span><span>Inspector</span><span>GuardDuty</span><span>AWS KMS</span>
+            <span>Secrets Manager</span><span>WAF</span><span>Shield</span><span>Encryption</span>
+            <span>Cloud Auditing</span><span>Misconfig Assessment</span><span>PrivEsc Analysis</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="network">
+          <div class="skill-head"><span class="skill-code">03</span><h3>AWS Networking</h3></div>
+          <div class="tag-cloud">
+            <span>VPC</span><span>Public/Private Subnets</span><span>Security Groups</span><span>Network ACLs</span>
+            <span>Internet Gateway</span><span>Route Tables</span><span>VPN</span><span>VPC Flow Logs</span>
+            <span>PrivateLink</span><span>Transit Gateway</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="security">
+          <div class="skill-head"><span class="skill-code">04</span><h3>Monitoring &amp; Response</h3></div>
+          <div class="tag-cloud">
+            <span>CloudWatch</span><span>CloudTrail</span><span>AWS Config</span><span>Log Analysis</span>
+            <span>Threat Detection</span><span>Incident Response</span><span>Network Monitoring</span>
+            <span>Incident Investigation</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="devsecops">
+          <div class="skill-head"><span class="skill-code">05</span><h3>DevSecOps, Containers &amp; IaC</h3></div>
+          <div class="tag-cloud">
+            <span>Docker</span><span>Amazon ECS</span><span>Amazon EKS</span><span>CloudFormation</span>
+            <span>Terraform (CloudGoat)</span><span>CodePipeline</span><span>CodeBuild</span>
+            <span>CodeDeploy</span><span>CI/CD Security</span><span>IaC Security</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="offensive">
+          <div class="skill-head"><span class="skill-code">06</span><h3>Offensive &amp; Cloud Tools</h3></div>
+          <div class="tag-cloud">
+            <span>Pacu</span><span>CloudGoat</span><span>Prowler</span><span>PMapper</span>
+            <span>Stratus Red Team</span><span>TruffleHog</span><span>AWS CLI</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="offensive">
+          <div class="skill-head"><span class="skill-code">07</span><h3>Cybersecurity &amp; DFIR</h3></div>
+          <div class="tag-cloud">
+            <span>Offensive Cloud Sec</span><span>Vulnerability Assessment</span><span>Cloud Pentest Basics</span>
+            <span>Secret Scanning</span><span>Security Auditing</span><span>IAM PrivEsc Testing</span>
+            <span>Misconfig Remediation</span><span>Threat Intelligence</span><span>CIA Triad</span>
+            <span>DFIR Fundamentals</span><span>Windows Persistence</span><span>Artifact Analysis</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="network">
+          <div class="skill-head"><span class="skill-code">08</span><h3>Network Security &amp; Protocols</h3></div>
+          <div class="tag-cloud">
+            <span>Firewall Config</span><span>iptables</span><span>Traffic Filtering</span><span>VPN Fundamentals</span>
+            <span>Traffic Inspection</span><span>TCP/IP</span><span>DNS</span><span>DHCP</span>
+            <span>VLANs</span><span>OSPF</span><span>IP Addressing</span><span>Routing &amp; Switching</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="devsecops">
+          <div class="skill-head"><span class="skill-code">09</span><h3>Programming, Tools &amp; OS</h3></div>
+          <div class="tag-cloud">
+            <span>Python</span><span>JSON</span><span>YAML</span><span>Wireshark</span>
+            <span>tcpdump</span><span>Cisco Packet Tracer</span><span>WireGuard</span>
+            <span>Linux (CLI)</span><span>Windows</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. Featured Projects -->
+    <section id="projects" class="section-container section-pad">
+      <div class="section-header reveal">
+        <span class="section-tag">03 — DEPLOYED LABS</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-sub">Hands-on networking, encrypted tunneling, digital forensics, and privacy-first monitoring.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card tilt-card reveal">
+          <div class="project-top">
+            <span class="proj-idx">LAB 01</span>
+            <div class="proj-actions">
+              <button type="button" class="copy-cmd" data-copy="git clone https://github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab.git">$ git clone</button>
+              <a href="https://github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Linux Network Namespaces &amp; Enterprise Routing Lab</h3>
+          <p class="proj-summary">Isolated Head Office and Branch topology built in Linux using network namespaces and virtual Ethernet (<code>veth</code>) pairs.</p>
+          <ul class="proj-list">
+            <li>Configured IP addressing, packet forwarding, and static routes for inter-network connectivity.</li>
+            <li>Implemented <code>iptables</code> firewall rules to filter traffic across simulated segments.</li>
+            <li>Validated end-to-end routing using <code>ping</code> and Linux networking utilities.</li>
+          </ul>
+          <div class="topo-line">[HO_NS] ──veth── [ROUTER / iptables] ──veth── [BRANCH_NS]</div>
+          <div class="proj-stack"><span>Linux</span><span>Namespaces</span><span>veth</span><span>iptables</span></div>
+        </article>
+
+        <article class="project-card tilt-card reveal">
+          <div class="project-top">
+            <span class="proj-idx">LAB 02</span>
+            <div class="proj-actions">
+              <button type="button" class="copy-cmd" data-copy="git clone https://github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab.git">$ git clone</button>
+              <a href="https://github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3>Containerized VPN Gateway &amp; Traffic Inspection Lab</h3>
+          <p class="proj-summary">Segmented Docker enterprise networks linked by an encrypted WireGuard site-to-site VPN tunnel with firewall enforcement.</p>
+          <ul class="proj-list">
+            <li>Created isolated Docker networks to simulate segmented enterprise site environments.</li>
+            <li>Configured WireGuard gateway and peer-routing rules for encrypted tunneling.</li>
+            <li>Enforced <code>iptables</code> rules and verified encrypted UDP packets via <code>tcpdump</code>.</li>
+          </ul>
+          <div class="topo-line">[Site A] ──► [WG Gateway] ══ UDP/51820 ══ [WG Peer] ──► [Site B]</div>
+          <div class="proj-stack"><span>Docker</span><span>WireGuard</span><span>iptables</span><span>tcpdump</span></div>
+        </article>
+
+        <article class="project-card tilt-card reveal">
+          <div class="project-top">
+            <span class="proj-idx">LAB 03</span>
+            <span class="proj-badge">DFIR MINI PROJECT</span>
+          </div>
+          <h3>Detecting Windows Startup Persistence</h3>
+          <p class="proj-summary">Structured forensic investigation of Windows startup mechanisms commonly leveraged to maintain unauthorized host persistence.</p>
+          <ul class="proj-list">
+            <li>Investigated Windows startup mechanisms used for unauthorized system persistence.</li>
+            <li>Examined startup locations and persistence-related forensic artifacts across the host.</li>
+            <li>Identified suspicious startup entries through structured DFIR artifact analysis.</li>
+          </ul>
+          <div class="topo-line">[Host] ──► [Run Keys / Startup / Tasks] ──► [DFIR Triage]</div>
+          <div class="proj-stack"><span>Windows</span><span>DFIR</span><span>Artifact Analysis</span><span>Persistence</span></div>
+        </article>
+
+        <article class="project-card tilt-card reveal">
+          <div class="project-top">
+            <span class="proj-idx">LAB 04</span>
+            <span class="proj-badge badge-warm">SECURITY TOOL</span>
+          </div>
+          <h3>LanWatch — Consent-Based LAN Monitoring Tool</h3>
+          <p class="proj-summary">Privacy-first Windows monitoring tool over local Wi-Fi featuring encrypted telemetry, expiring pairing codes, and visible user consent.</p>
+          <ul class="proj-list">
+            <li>Encrypted LAN traffic with <code>AES-128-CBC</code> + <code>HMAC-SHA256</code> using per-device pairing keys.</li>
+            <li>Implemented 6-digit pairing codes (5-min / 5-try expiry) with Pause, Resume &amp; Revoke.</li>
+            <li>Bound the Flask admin dashboard strictly to <code>127.0.0.1</code> with zero stealth collection.</li>
+          </ul>
+          <div class="topo-line">[Agent UI] ══ AES-128 + HMAC (:8443) ══ [Admin 127.0.0.1]</div>
+          <div class="proj-stack"><span>Python</span><span>Flask</span><span>Cryptography</span><span>CustomTkinter</span><span>psutil</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. Interactive Developer Console -->
+    <section id="console" class="section-container section-pad">
+      <div class="section-header reveal">
+        <span class="section-tag">04 — INTERACTIVE SHELL</span>
+        <h2 class="section-title">Command Center</h2>
+        <p class="section-sub">Type commands directly or tap a chip to inspect Jainam's profile like a terminal.</p>
+      </div>
+
+      <div class="terminal-window reveal">
+        <div class="term-chrome">
+          <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="term-title">jainam@red-web:~ — zsh</div>
+          <div class="term-status">ONLINE</div>
+        </div>
+        <div class="term-body" id="terminal-output" tabindex="0">
+          <div class="term-muted">Welcome to jainamprotfolio.website — interactive shell.</div>
+          <div class="term-muted">Type <span class="term-hi">help</span> to view all available commands.</div>
+          <div class="term-entry"><span class="term-prompt">jainam@sec:~$</span> whoami</div>
+          <div class="term-resp">
+            Jainam Shah — B.Sc. Cyber Security @ Indus University ('27)<br />
+            Focus: AWS Cloud Security &bull; Network Security &bull; LanWatch &bull; DFIR
+          </div>
+        </div>
+        <form class="term-form" id="terminal-form" autocomplete="off">
+          <label for="terminal-input" class="term-prompt">jainam@sec:~$</label>
+          <input type="text" id="terminal-input" class="term-input" placeholder="help | skills | projects | certs | contact | resume | clear" spellcheck="false" />
+        </form>
+        <div class="term-chips">
+          <button type="button" class="chip" data-cmd="help">help</button>
+          <button type="button" class="chip" data-cmd="skills">skills</button>
+          <button type="button" class="chip" data-cmd="projects">projects</button>
+          <button type="button" class="chip" data-cmd="certs">certs</button>
+          <button type="button" class="chip" data-cmd="contact">contact</button>
+          <button type="button" class="chip" data-cmd="resume">resume</button>
+          <button type="button" class="chip" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Certifications -->
+    <section id="certs" class="section-container section-pad">
+      <div class="section-header reveal">
+        <span class="section-tag">05 — CREDENTIALS</span>
+        <h2 class="section-title">Certifications</h2>
+      </div>
+
+      <div class="certs-grid">
+        <div class="cert-card reveal">
+          <span class="cert-org">NPTEL SWAYAM</span>
+          <h3>Cyber Security and Privacy</h3>
+        </div>
+        <div class="cert-card reveal">
+          <span class="cert-org">Fortinet</span>
+          <h3>Network Fundamentals</h3>
+        </div>
+        <div class="cert-card reveal">
+          <span class="cert-org">IBM SkillsBuild</span>
+          <h3>Threat Intelligence and Hunting</h3>
+        </div>
+        <div class="cert-card reveal">
+          <span class="cert-org">IBM SkillsBuild</span>
+          <h3>Cybersecurity Fundamentals</h3>
+        </div>
+        <div class="cert-card reveal">
+          <span class="cert-org">EC-Council</span>
+          <h3>Dark Web, Anonymity &amp; Cryptocurrency</h3>
+        </div>
+        <div class="cert-card reveal">
+          <span class="cert-org">Simplilearn SkillUp</span>
+          <h3>Introduction to Cyber Security</h3>
+        </div>
+        <div class="cert-card cert-featured reveal">
+          <div class="cert-featured-top">
+            <span class="cert-org">SWAYAM / Uttarakhand Open University</span>
+            <span class="score-badge">72%</span>
+          </div>
+          <h3>Introduction to Cyber Security</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Contact -->
+    <section id="contact" class="section-container section-pad contact-sec">
+      <div class="contact-card reveal">
+        <span class="section-tag">06 — CONTACT</span>
+        <h2 class="contact-title">Let's build something <span class="title-red">secure</span>.</h2>
+        <p class="contact-desc">
+          Available for entry-level roles, internships, and security collaborations across
+          <strong>AWS Cloud Security</strong>, <strong>Network Security</strong>, and <strong>SOC / DFIR</strong>.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:jainammm2312@gmail.com" class="btn btn-crimson">jainammm2312@gmail.com</a>
+          <button type="button" class="btn btn-pill-outline" data-copy="jainammm2312@gmail.com">Copy Email</button>
+          <a href="https://linkedin.com/in/jainammmshah" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn &rarr;</a>
+          <a href="https://github.com/ALEX83-rgb" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub &rarr;</a>
+        </div>
+        <div class="contact-meta">
+          <span>Ahmedabad, Gujarat, India</span>
+          <span>&bull;</span>
+          <a href="tel:+916353537903">+91 6353537903</a>
+          <span>&bull;</span>
+          <span>jainamprotfolio.website</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="section-container footer-inner">
+      <div>&copy; 2026 Jainam Shah &bull; Built with clean HTML, CSS &amp; JS</div>
+      <div class="footer-right">
+        <span id="live-clock">IST --:--:--</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
