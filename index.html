@@ -1,26 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="stark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jainam Shah // Cloud Security, Network Security &amp; DFIR</title>
-  <meta name="description" content="Jainam Shah — B.Sc. Cyber Security student at Indus University specializing in AWS Cloud Security, Network Security, Linux labs, and DFIR." />
-  <meta property="og:title" content="Jainam Shah // Cyber Security Portfolio" />
-  <meta property="og:description" content="Network Security, Cloud Security (AWS), Linux Labs &amp; DFIR — jainamprotfolio.website" />
+  <title>Jainam Shah // STARK HUD — Cloud Security &amp; DFIR</title>
+  <meta name="description" content="Jainam Shah — B.Sc. Cyber Security student at Indus University. AWS Cloud Security, Network Security, WireGuard Labs, LanWatch &amp; DFIR." />
+  <meta property="og:title" content="Jainam Shah // Stark-Inspired Cyber Security Portfolio" />
+  <meta property="og:description" content="AWS Cloud Security • Network Security • WireGuard VPN • LanWatch • DFIR" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#080b10" />
+  <meta name="theme-color" content="#05080f" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle ambient grid & glow layers -->
+  <!-- Ambient HUD layers -->
   <div class="bg-grid" aria-hidden="true"></div>
+  <div class="hud-vignette" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
   <div class="ambient-glow glow-1" aria-hidden="true"></div>
   <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
   <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+  <!-- Corner HUD Reticles -->
+  <div class="viewport-hud hud-tl" aria-hidden="true">SYS // MK-LXXXV</div>
+  <div class="viewport-hud hud-tr" aria-hidden="true">CLEARANCE: <span class="accent-gold">LVL-7</span></div>
 
   <!-- Toast notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -29,18 +36,23 @@
   <header class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="#top" class="brand" aria-label="Jainam Shah Home">
-        <span class="brand-prompt">~/</span>jainam<span class="brand-cursor">_</span>
+        <span class="mini-reactor" aria-hidden="true"></span>
+        <span class="brand-text">JAINAM<span class="brand-sep">//</span><span class="brand-sub">SEC</span></span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-        <a href="#about" class="nav-link"><span class="nav-idx">01.</span>about</a>
-        <a href="#skills" class="nav-link"><span class="nav-idx">02.</span>skills</a>
-        <a href="#projects" class="nav-link"><span class="nav-idx">03.</span>labs</a>
-        <a href="#certs" class="nav-link"><span class="nav-idx">04.</span>certs</a>
-        <a href="#contact" class="nav-link"><span class="nav-idx">05.</span>contact</a>
+        <a href="#about" class="nav-link"><span class="nav-idx">01.</span>dossier</a>
+        <a href="#skills" class="nav-link"><span class="nav-idx">02.</span>arsenal</a>
+        <a href="#projects" class="nav-link"><span class="nav-idx">03.</span>protocols</a>
+        <a href="#certs" class="nav-link"><span class="nav-idx">04.</span>clearance</a>
+        <a href="#contact" class="nav-link"><span class="nav-idx">05.</span>comms</a>
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" title="Switch between Stark HUD and Stealth Dev theme" aria-label="Toggle theme">
+          <span class="theme-dot"></span>
+          <span id="theme-label">STARK HUD</span>
+        </button>
         <a href="assets/Jainam_Shah_Resume.pdf" download="Jainam_Shah_Resume.pdf" class="btn btn-sm btn-outline">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Resume
@@ -58,33 +70,32 @@
       <div class="hero-content">
         <div class="status-pill reveal">
           <span class="pulse-dot"></span>
-          <span>open_to_opportunities &bull; ahmedabad, in</span>
+          <span>shield_status: active &bull; ahmedabad, in &bull; open_for_missions</span>
         </div>
 
         <h1 class="hero-title reveal">
-          <span class="greeting">Hello, world. I'm</span>
-          <span class="name-gradient">Jainam Shah</span>
+          <span class="greeting">// INITIATIVE: CYBER_DEFENSE &mdash; WELCOME</span>
+          <span class="name-gradient">JAINAM SHAH</span>
         </h1>
 
         <div class="hero-role reveal" aria-live="polite">
-          <span class="role-prefix">$ ./focus --mode</span>
-          <span class="role-typed" id="role-typed">cloud-security-aws</span><span class="typing-caret">|</span>
+          <span class="role-prefix">J.A.R.V.I.S &gt;</span>
+          <span class="role-typed" id="role-typed">cloud-security-aws</span><span class="typing-caret">_</span>
         </div>
 
         <p class="hero-desc reveal">
-          B.Sc. Cyber Security student at <strong>Indus University</strong> (expected 2027) building hands-on labs in
-          <strong>AWS cloud security</strong>, <strong>network segmentation</strong>, <strong>WireGuard VPNs</strong>,
-          and <strong>DFIR</strong>. I like breaking misconfigurations, hardening IAM, and watching packets through
-          <code>tcpdump</code>.
+          B.Sc. Cyber Security specialist-in-training at <strong>Indus University</strong> (expected 2027). Engineering
+          hands-on defenses across <strong>AWS cloud security</strong>, <strong>network segmentation</strong>,
+          <strong>WireGuard VPNs</strong>, <strong>LanWatch</strong>, and <strong>DFIR</strong>.
         </p>
 
         <div class="hero-cta reveal">
           <a href="#projects" class="btn btn-primary">
-            Explore Security Labs
+            Launch Protocols
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a href="assets/Jainam_Shah_Resume.pdf" download="Jainam_Shah_Resume.pdf" class="btn btn-ghost">
-            Download Resume PDF
+            Download Dossier (PDF)
           </a>
           <a href="https://github.com/ALEX83-rgb" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub profile">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
@@ -94,11 +105,11 @@
           </a>
         </div>
 
-        <!-- Quick metrics strip -->
+        <!-- Telemetry metrics strip -->
         <div class="metrics-strip reveal">
           <div class="metric">
             <span class="metric-value">04</span>
-            <span class="metric-label">Hands-On Labs</span>
+            <span class="metric-label">Active Labs</span>
           </div>
           <div class="metric-divider"></div>
           <div class="metric">
@@ -107,91 +118,141 @@
           </div>
           <div class="metric-divider"></div>
           <div class="metric">
-            <span class="metric-value">AWS</span>
-            <span class="metric-label">Cloud &amp; IAM Focus</span>
+            <span class="metric-value gold">AWS</span>
+            <span class="metric-label">Cloud &amp; IAM</span>
           </div>
           <div class="metric-divider"></div>
           <div class="metric">
-            <span class="metric-value">2027</span>
-            <span class="metric-label">B.Sc. Graduation</span>
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Arc Integrity</span>
           </div>
         </div>
       </div>
 
-      <!-- Interactive Terminal Widget -->
-      <div class="hero-terminal reveal" aria-label="Interactive portfolio terminal">
-        <div class="terminal-window">
+      <!-- Right Column: Arc Reactor + Interactive J.A.R.V.I.S. Console -->
+      <div class="hero-right reveal">
+        <!-- Animated SVG Arc Reactor -->
+        <div class="reactor-stage" id="reactor-stage" title="Click to trigger reactor pulse!">
+          <svg class="arc-reactor" viewBox="0 0 260 260" role="img" aria-label="Interactive Arc Reactor Core">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="32%" stop-color="var(--reactor-core)" />
+                <stop offset="68%" stop-color="var(--accent)" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+              </radialGradient>
+              <filter id="neonBlur" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Outer HUD ring -->
+            <circle cx="130" cy="130" r="118" fill="none" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="14 8 4 8" class="spin-slow" />
+            <circle cx="130" cy="130" r="102" fill="none" stroke="var(--gold)" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="48 16 12 16" class="spin-rev" />
+            <!-- Coils -->
+            <g class="spin-slow-2" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="5">
+              <line x1="130" y1="36" x2="130" y2="54" />
+              <line x1="130" y1="206" x2="130" y2="224" />
+              <line x1="36" y1="130" x2="54" y2="130" />
+              <line x1="206" y1="130" x2="224" y2="130" />
+              <line x1="63" y1="63" x2="76" y2="76" />
+              <line x1="184" y1="184" x2="197" y2="197" />
+              <line x1="197" y1="63" x2="184" y2="76" />
+              <line x1="76" y1="184" x2="63" y2="197" />
+            </g>
+            <!-- Middle chassis -->
+            <circle cx="130" cy="130" r="76" fill="none" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="2.5" />
+            <circle cx="130" cy="130" r="64" fill="none" stroke="var(--gold)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6" class="spin-fast" />
+            <!-- Mark VI / Triangle tribute -->
+            <polygon points="130,78 175,156 85,156" fill="none" stroke="var(--accent)" stroke-opacity="0.85" stroke-width="2.5" filter="url(#neonBlur)" />
+            <polygon points="130,90 164,150 96,150" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.4" />
+            <!-- Glowing core -->
+            <circle cx="130" cy="130" r="54" fill="url(#coreGlow)" class="core-pulse" />
+            <circle cx="130" cy="130" r="18" fill="#e0faff" filter="url(#neonBlur)" />
+          </svg>
+          <div class="reactor-caption">
+            <span>ARC_REACTOR // MK-85</span>
+            <span class="reactor-status" id="reactor-status">ONLINE</span>
+          </div>
+        </div>
+
+        <!-- Interactive J.A.R.V.I.S. Console -->
+        <div class="terminal-window hud-card" aria-label="Interactive J.A.R.V.I.S. terminal">
           <div class="terminal-chrome">
             <div class="window-dots" aria-hidden="true">
               <span class="dot dot-red"></span>
               <span class="dot dot-yellow"></span>
               <span class="dot dot-green"></span>
             </div>
-            <div class="terminal-title">jainam@sec-lab:~ — zsh</div>
+            <div class="terminal-title">jarvis@stark-sec:~ — console</div>
             <div class="terminal-badge">interactive</div>
           </div>
 
           <div class="terminal-body" id="terminal-output" tabindex="0">
-            <div class="term-line muted">Welcome to jainamprotfolio.website shell v2.7</div>
-            <div class="term-line muted">Type <span class="cmd-hint">help</span> or click a command below to explore.</div>
+            <div class="term-line muted">Initializing J.A.R.V.I.S. Defense Interface v85.0...</div>
+            <div class="term-line muted">Try <span class="cmd-hint">help</span>, <span class="cmd-hint">jarvis</span>, <span class="cmd-hint">projects</span>, or <span class="cmd-hint">arc</span>.</div>
             <div class="term-spacer"></div>
             <div class="term-entry">
-              <span class="term-prompt">jainam@sec-lab:~$</span> <span class="term-cmd">whoami</span>
+              <span class="term-prompt">jarvis:~$</span> <span class="term-cmd">whoami</span>
             </div>
             <div class="term-response">
-              Jainam Shah — B.Sc. Cyber Security Student @ Indus University<br />
-              Focus: AWS Cloud Security &bull; Network Security &bull; DFIR
+              Jainam Shah — B.Sc. Cyber Security @ Indus University ('27)<br />
+              Clearance: AWS Cloud Sec &bull; Network Sec &bull; LanWatch &bull; DFIR
             </div>
           </div>
 
           <form class="terminal-input-row" id="terminal-form" autocomplete="off">
-            <label for="terminal-input" class="term-prompt">jainam@sec-lab:~$</label>
+            <label for="terminal-input" class="term-prompt">jarvis:~$</label>
             <input
               type="text"
               id="terminal-input"
               class="terminal-input"
-              placeholder="try: help, skills, projects, certs, contact..."
+              placeholder="help | jarvis | skills | projects | arc | clear"
               spellcheck="false"
               aria-label="Terminal command input"
             />
           </form>
 
           <div class="terminal-chips" aria-label="Quick terminal commands">
-            <button type="button" class="chip" data-cmd="help">help</button>
+            <button type="button" class="chip" data-cmd="jarvis">jarvis</button>
             <button type="button" class="chip" data-cmd="skills">skills</button>
             <button type="button" class="chip" data-cmd="projects">projects</button>
+            <button type="button" class="chip" data-cmd="arc">arc</button>
             <button type="button" class="chip" data-cmd="certs">certs</button>
-            <button type="button" class="chip" data-cmd="contact">contact</button>
             <button type="button" class="chip" data-cmd="clear">clear</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About & Education Section -->
+    <!-- Dossier / About Section -->
     <section id="about" class="section-container section-pad">
       <div class="section-header reveal">
-        <span class="section-tag">01 // profile.json</span>
+        <span class="section-tag">SECTOR_01 // S.H.I.E.L.D. DOSSIER</span>
         <h2 class="section-title">About &amp; Education</h2>
       </div>
 
       <div class="about-grid">
-        <div class="glass-card about-bio reveal">
+        <div class="glass-card hud-card about-bio reveal">
           <div class="code-card-header">
-            <span>summary.md</span>
-            <span class="file-meta">utf-8</span>
+            <span>agent_profile.md</span>
+            <span class="file-meta accent-gold">CLASSIFIED: PUBLIC</span>
           </div>
           <p>
             I'm a B.Sc. Cyber Security student at <strong>Indus University, Ahmedabad</strong> (expected 2027) with
-            practical experience across <strong>network security</strong>, <strong>Linux administration</strong>,
+            hands-on experience across <strong>network security</strong>, <strong>Linux administration</strong>,
             <strong>firewall configuration</strong>, <strong>VPN technologies</strong>, <strong>digital forensics</strong>,
             and <strong>AWS cloud security</strong>.
           </p>
           <p>
-            My work focuses on understanding how systems break and how to lock them down—from packet analysis and IAM
-            privilege escalation testing to container network segmentation and Windows persistence forensics using
-            tools like <code>Wireshark</code>, <code>tcpdump</code>, <code>Docker</code>, <code>WireGuard</code>,
-            <code>Terraform</code> labs, and AWS security services.
+            Like Stark debugging the Mark suit before flight, I break down how systems fail and engineer stronger
+            defenses—from packet analysis and IAM privilege escalation testing to containerized WireGuard tunnels,
+            encrypted LAN telemetry (<code>LanWatch</code>), and Windows persistence forensics using
+            <code>Wireshark</code>, <code>tcpdump</code>, <code>Docker</code>, <code>Terraform</code> labs, and AWS
+            security tools.
           </p>
           <p class="bio-goal">
             <span class="prompt-accent">&gt;</span> Seeking an entry-level cybersecurity, network security, or cloud
@@ -207,16 +268,16 @@
         </div>
 
         <div class="timeline-col reveal">
-          <div class="glass-card timeline-card">
+          <div class="glass-card hud-card timeline-card">
             <div class="timeline-item">
               <div class="timeline-dot active"></div>
               <div class="timeline-meta">
                 <span class="timeline-date">Expected 2027</span>
-                <span class="timeline-badge">current</span>
+                <span class="timeline-badge">active</span>
               </div>
               <h3>Bachelor of Science (B.Sc.) in Cyber Security</h3>
               <p class="timeline-org">Indus University, Ahmedabad</p>
-              <p class="timeline-note">Core focus on network security, cloud security (AWS), Linux systems, cryptography, and digital forensics.</p>
+              <p class="timeline-note">Network security, AWS cloud security, Linux systems, cryptography, and digital forensics.</p>
             </div>
 
             <div class="timeline-item">
@@ -226,21 +287,21 @@
               </div>
               <h3>Higher Secondary Certificate (HSC)</h3>
               <p class="timeline-org">Tapovan Sanskarpith, Ahmedabad</p>
-              <p class="timeline-note">Completed higher secondary education before transitioning into specialized cybersecurity studies.</p>
+              <p class="timeline-note">Completed higher secondary education before launching into specialized cybersecurity.</p>
             </div>
           </div>
 
-          <div class="glass-card focus-card">
-            <div class="focus-title">// current_lab_stack</div>
+          <div class="glass-card hud-card focus-card">
+            <div class="focus-title">// stark_workshop_loadout</div>
             <div class="focus-tags">
               <span>AWS Security Hub</span>
               <span>IAM Hardening</span>
               <span>WireGuard VPN</span>
+              <span>LanWatch</span>
               <span>Linux Namespaces</span>
               <span>iptables</span>
               <span>CloudGoat</span>
               <span>Pacu</span>
-              <span>Prowler</span>
               <span>DFIR</span>
             </div>
           </div>
@@ -251,13 +312,13 @@
     <!-- Skills Matrix Section -->
     <section id="skills" class="section-container section-pad">
       <div class="section-header reveal">
-        <span class="section-tag">02 // arsenal.yaml</span>
+        <span class="section-tag">SECTOR_02 // TACTICAL ARSENAL</span>
         <h2 class="section-title">Technical Skills</h2>
-        <p class="section-sub">Filter by domain to inspect tools, cloud services, and security fundamentals.</p>
+        <p class="section-sub">Filter modules to inspect cloud infrastructure, defensive systems, and offensive tooling.</p>
       </div>
 
       <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
-        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (9)</button>
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Modules (9)</button>
         <button class="filter-btn" data-filter="cloud" role="tab" aria-selected="false">AWS &amp; Cloud</button>
         <button class="filter-btn" data-filter="security" role="tab" aria-selected="false">Security &amp; IAM</button>
         <button class="filter-btn" data-filter="network" role="tab" aria-selected="false">Networking</button>
@@ -266,7 +327,7 @@
       </div>
 
       <div class="skills-grid" id="skills-grid">
-        <article class="glass-card skill-card reveal" data-category="cloud">
+        <article class="glass-card hud-card skill-card reveal" data-category="cloud">
           <div class="skill-card-head">
             <span class="skill-icon">&lt;aws/&gt;</span>
             <h3>Cloud Platform (AWS)</h3>
@@ -279,7 +340,7 @@
           </div>
         </article>
 
-        <article class="glass-card skill-card reveal" data-category="security">
+        <article class="glass-card hud-card skill-card reveal" data-category="security">
           <div class="skill-card-head">
             <span class="skill-icon">[iam]</span>
             <h3>Cloud Security &amp; IAM</h3>
@@ -293,7 +354,7 @@
           </div>
         </article>
 
-        <article class="glass-card skill-card reveal" data-category="network">
+        <article class="glass-card hud-card skill-card reveal" data-category="network">
           <div class="skill-card-head">
             <span class="skill-icon">::vpc</span>
             <h3>AWS Networking</h3>
@@ -305,7 +366,7 @@
           </div>
         </article>
 
-        <article class="glass-card skill-card reveal" data-category="security">
+        <article class="glass-card hud-card skill-card reveal" data-category="security">
           <div class="skill-card-head">
             <span class="skill-icon">~logs</span>
             <h3>Monitoring &amp; Response</h3>
@@ -317,7 +378,7 @@
           </div>
         </article>
 
-        <article class="glass-card skill-card reveal" data-category="devsecops">
+        <article class="glass-card hud-card skill-card reveal" data-category="devsecops">
           <div class="skill-card-head">
             <span class="skill-icon">{iac}</span>
             <h3>DevSecOps, Containers &amp; IaC</h3>
@@ -329,7 +390,7 @@
           </div>
         </article>
 
-        <article class="glass-card skill-card reveal" data-category="offensive">
+        <article class="glass-card hud-card skill-card reveal" data-category="offensive">
           <div class="skill-card-head">
             <span class="skill-icon">#red</span>
             <h3>Cloud Security &amp; Offensive Tools</h3>
@@ -340,7 +401,7 @@
           </div>
         </article>
 
-        <article class="glass-card skill-card reveal" data-category="offensive">
+        <article class="glass-card hud-card skill-card reveal" data-category="offensive">
           <div class="skill-card-head">
             <span class="skill-icon">!dfir</span>
             <h3>Cybersecurity &amp; DFIR</h3>
@@ -353,7 +414,7 @@
           </div>
         </article>
 
-        <article class="glass-card skill-card reveal" data-category="network">
+        <article class="glass-card hud-card skill-card reveal" data-category="network">
           <div class="skill-card-head">
             <span class="skill-icon">eth0</span>
             <h3>Network Security &amp; Protocols</h3>
@@ -365,7 +426,7 @@
           </div>
         </article>
 
-        <article class="glass-card skill-card reveal" data-category="devsecops">
+        <article class="glass-card hud-card skill-card reveal" data-category="devsecops">
           <div class="skill-card-head">
             <span class="skill-icon">$_</span>
             <h3>Programming, Tools &amp; OS</h3>
@@ -382,16 +443,16 @@
     <!-- Projects / Labs Section -->
     <section id="projects" class="section-container section-pad">
       <div class="section-header reveal">
-        <span class="section-tag">03 // projects/labs</span>
+        <span class="section-tag">SECTOR_03 // DEPLOYED PROTOCOLS</span>
         <h2 class="section-title">Featured Security Labs</h2>
-        <p class="section-sub">Hands-on networking, encrypted tunneling, and digital forensics builds.</p>
+        <p class="section-sub">Hands-on networking, encrypted tunneling, digital forensics, and LAN monitoring builds.</p>
       </div>
 
       <div class="projects-grid">
         <!-- Project 1 -->
-        <article class="glass-card project-card reveal">
+        <article class="glass-card hud-card project-card reveal">
           <div class="project-top">
-            <span class="project-num">LAB_01</span>
+            <span class="project-num">PROTOCOL_01</span>
             <div class="project-links">
               <button
                 type="button"
@@ -436,9 +497,9 @@
         </article>
 
         <!-- Project 2 -->
-        <article class="glass-card project-card reveal">
+        <article class="glass-card hud-card project-card reveal">
           <div class="project-top">
-            <span class="project-num">LAB_02</span>
+            <span class="project-num">PROTOCOL_02</span>
             <div class="project-links">
               <button
                 type="button"
@@ -483,9 +544,9 @@
         </article>
 
         <!-- Project 3 -->
-        <article class="glass-card project-card reveal">
+        <article class="glass-card hud-card project-card reveal">
           <div class="project-top">
-            <span class="project-num">LAB_03</span>
+            <span class="project-num">PROTOCOL_03</span>
             <span class="status-tag">DFIR Mini Project</span>
           </div>
 
@@ -511,10 +572,10 @@
         </article>
 
         <!-- Project 4 -->
-        <article class="glass-card project-card reveal">
+        <article class="glass-card hud-card project-card reveal">
           <div class="project-top">
-            <span class="project-num">LAB_04</span>
-            <span class="status-tag">Security Tool</span>
+            <span class="project-num">PROTOCOL_04</span>
+            <span class="status-tag status-gold">Security Tool</span>
           </div>
 
           <h3>LanWatch — Consent-Based LAN Monitoring Tool</h3>
@@ -543,36 +604,36 @@
     <!-- Certifications Section -->
     <section id="certs" class="section-container section-pad">
       <div class="section-header reveal">
-        <span class="section-tag">04 // verified_creds</span>
+        <span class="section-tag">SECTOR_04 // SECURITY CLEARANCES</span>
         <h2 class="section-title">Certifications</h2>
       </div>
 
       <div class="certs-grid">
-        <div class="glass-card cert-card reveal">
+        <div class="glass-card hud-card cert-card reveal">
           <span class="cert-badge">NPTEL SWAYAM</span>
           <h3>Cyber Security and Privacy</h3>
         </div>
-        <div class="glass-card cert-card reveal">
+        <div class="glass-card hud-card cert-card reveal">
           <span class="cert-badge">Fortinet</span>
           <h3>Network Fundamentals</h3>
         </div>
-        <div class="glass-card cert-card reveal">
+        <div class="glass-card hud-card cert-card reveal">
           <span class="cert-badge">IBM SkillsBuild</span>
           <h3>Threat Intelligence and Hunting</h3>
         </div>
-        <div class="glass-card cert-card reveal">
+        <div class="glass-card hud-card cert-card reveal">
           <span class="cert-badge">IBM SkillsBuild</span>
           <h3>Cybersecurity Fundamentals</h3>
         </div>
-        <div class="glass-card cert-card reveal">
+        <div class="glass-card hud-card cert-card reveal">
           <span class="cert-badge">EC-Council</span>
           <h3>Dark Web, Anonymity &amp; Cryptocurrency</h3>
         </div>
-        <div class="glass-card cert-card reveal">
+        <div class="glass-card hud-card cert-card reveal">
           <span class="cert-badge">Simplilearn SkillUp</span>
           <h3>Introduction to Cyber Security</h3>
         </div>
-        <div class="glass-card cert-card cert-card-highlight reveal">
+        <div class="glass-card hud-card cert-card cert-card-highlight reveal">
           <div class="cert-highlight-row">
             <span class="cert-badge">SWAYAM / Uttarakhand Open University</span>
             <span class="score-pill">Score: 72%</span>
@@ -584,13 +645,12 @@
 
     <!-- Contact Section -->
     <section id="contact" class="section-container section-pad contact-section">
-      <div class="glass-card contact-card reveal">
-        <span class="section-tag">05 // ping_me</span>
-        <h2 class="contact-title">Let's build &amp; secure things together.</h2>
+      <div class="glass-card hud-card contact-card reveal">
+        <span class="section-tag">SECTOR_05 // ESTABLISH COMMS</span>
+        <h2 class="contact-title">Suit up. Let's secure the cloud.</h2>
         <p class="contact-desc">
-          I'm actively looking for entry-level opportunities, internships, or collaborations in
+          Actively open for entry-level roles, internships, and security collaborations in
           <strong>Cloud Security (AWS)</strong>, <strong>Network Security</strong>, and <strong>SOC / DFIR</strong>.
-          Reach out via email or LinkedIn!
         </p>
 
         <div class="contact-actions">
@@ -621,12 +681,13 @@
   <footer class="footer">
     <div class="section-container footer-inner">
       <div class="footer-left">
-        <span class="brand-prompt">~/</span>jainam &bull; built with clean HTML, CSS &amp; JS
+        <span class="mini-reactor sm" aria-hidden="true"></span>
+        <span>JAINAM SHAH &bull; Stark-inspired cyber defense interface</span>
       </div>
       <div class="footer-right">
         <span id="live-clock" class="mono-dim">IST --:--:--</span>
         <span class="sep">|</span>
-        <span>&copy; 2026 Jainam Shah</span>
+        <span>&copy; 2026</span>
       </div>
     </div>
   </footer>
