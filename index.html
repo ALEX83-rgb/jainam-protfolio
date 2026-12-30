@@ -16,6 +16,126 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Fullscreen Spider-Man Opening Sequence Overlay -->
+  <div id="spidey-intro" class="spidey-intro" role="dialog" aria-label="Spider-Man opening animation">
+    <!-- Left & Right Split Curtain Doors -->
+    <div class="curtain curtain-left" aria-hidden="true">
+      <div class="curtain-halftone"></div>
+      <div class="curtain-stripe"></div>
+      <div class="curtain-label">JAINAM</div>
+      <div class="curtain-sub">ACCESS // PROTOCOL</div>
+    </div>
+    <div class="curtain curtain-right" aria-hidden="true">
+      <div class="curtain-halftone"></div>
+      <div class="curtain-stripe"></div>
+      <div class="curtain-label">SHAH</div>
+      <div class="curtain-sub">CLOUD SEC &bull; DFIR</div>
+    </div>
+
+    <!-- Subtle radial web behind hero -->
+    <svg class="intro-bg-web" viewBox="0 0 800 800" aria-hidden="true">
+      <g stroke="rgba(255,255,255,0.08)" fill="none" stroke-width="1.5">
+        <line x1="400" y1="0" x2="400" y2="800" />
+        <line x1="0" y1="400" x2="800" y2="400" />
+        <line x1="117" y1="117" x2="683" y2="683" />
+        <line x1="683" y1="117" x2="117" y2="683" />
+        <circle cx="400" cy="400" r="95" />
+        <circle cx="400" cy="400" r="185" />
+        <circle cx="400" cy="400" r="280" />
+        <circle cx="400" cy="400" r="375" />
+      </g>
+    </svg>
+
+    <!-- Web lines shot outward to pull doors open -->
+    <svg class="pull-webs" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+      <path id="web-left" class="web-strand" d="M 480 315 Q 250 285 0 300" />
+      <path id="web-right" class="web-strand" d="M 520 315 Q 750 285 1000 300" />
+      <path id="web-swing-line" class="web-swing-line" d="M 500 0 L 500 250" />
+    </svg>
+
+    <!-- Comic "THWIP!" & Spider-Sense FX -->
+    <div class="spider-sense" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="thwip-pop" id="thwip-pop" aria-hidden="true">THWIP!</div>
+    <div class="impact-ring" id="impact-ring" aria-hidden="true"></div>
+
+    <!-- Stylized Spider-Man SVG Character -->
+    <div class="spidey-actor" id="spidey-actor" aria-hidden="true">
+      <svg viewBox="0 0 220 220" class="spidey-svg">
+        <defs>
+          <radialGradient id="spideyRed" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ff3b47" />
+            <stop offset="55%" stop-color="#dc2626" />
+            <stop offset="100%" stop-color="#7f1d1d" />
+          </radialGradient>
+          <linearGradient id="spideyBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2563eb" />
+            <stop offset="100%" stop-color="#172554" />
+          </linearGradient>
+          <filter id="eyeGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Dynamic crouching Spider-Man silhouette & suit -->
+        <!-- Left & right legs -->
+        <path d="M84 128 L52 146 L68 182" fill="none" stroke="url(#spideyBlue)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M52 146 L68 182" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" />
+        <path d="M136 128 L168 144 L152 182" fill="none" stroke="url(#spideyBlue)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M168 144 L152 182" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" />
+
+        <!-- Arms extending outward to shoot webs -->
+        <path d="M82 96 L46 112 L24 106" fill="none" stroke="url(#spideyBlue)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M46 112 L24 106" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round" />
+        <path d="M138 96 L174 112 L196 106" fill="none" stroke="url(#spideyBlue)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M174 112 L196 106" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round" />
+
+        <!-- Torso -->
+        <path d="M78 88 Q110 74 142 88 L134 136 Q110 144 86 136 Z" fill="url(#spideyBlue)" />
+        <path d="M88 86 Q110 78 132 86 L124 134 Q110 138 96 134 Z" fill="url(#spideyRed)" />
+
+        <!-- Chest Spider Emblem -->
+        <g fill="#090d16">
+          <ellipse cx="110" cy="109" rx="5.5" ry="7.5" />
+          <circle cx="110" cy="99" r="3.2" />
+          <path d="M105 104 L95 95 M115 104 L125 95 M105 108 L92 106 M115 108 L128 106 M105 113 L94 120 M115 113 L126 120" stroke="#090d16" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        <!-- Head / Mask -->
+        <ellipse cx="110" cy="66" rx="26" ry="30" fill="url(#spideyRed)" stroke="#111827" stroke-width="2" />
+        <!-- Webbing lines on mask -->
+        <g stroke="rgba(10,10,15,0.55)" stroke-width="1.2" fill="none">
+          <line x1="110" y1="36" x2="110" y2="96" />
+          <line x1="88" y1="54" x2="132" y2="78" />
+          <line x1="132" y1="54" x2="88" y2="78" />
+          <line x1="84" y1="66" x2="136" y2="66" />
+          <ellipse cx="110" cy="66" rx="14" ry="17" />
+          <ellipse cx="110" cy="66" rx="21" ry="24" />
+        </g>
+
+        <!-- Iconic White Expressive Eyes -->
+        <path d="M90 61 Q98 54 106 67 Q98 76 90 69 Z" fill="#ffffff" stroke="#0a0a0f" stroke-width="3.2" stroke-linejoin="round" filter="url(#eyeGlow)" />
+        <path d="M130 61 Q122 54 114 67 Q122 76 130 69 Z" fill="#ffffff" stroke="#0a0a0f" stroke-width="3.2" stroke-linejoin="round" filter="url(#eyeGlow)" />
+
+        <!-- Web-shooter wrist flashes -->
+        <circle cx="22" cy="106" r="5" fill="#e0faff" class="shooter-flash" />
+        <circle cx="198" cy="106" r="5" fill="#e0faff" class="shooter-flash" />
+      </svg>
+    </div>
+
+    <div class="intro-hud-caption" aria-hidden="true">
+      <span class="caption-badge">SPIDER-VERSE // STARK PROTOCOL</span>
+      <span id="intro-status">INCOMING HERO...</span>
+    </div>
+
+    <button type="button" id="skip-intro" class="skip-intro-btn">Skip Intro &rarr;</button>
+  </div>
+
   <!-- Ambient HUD layers -->
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="hud-vignette" aria-hidden="true"></div>
@@ -49,6 +169,10 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="replay-btn" id="replay-intro" title="Replay Spider-Man opening animation" aria-label="Replay Spider-Man intro">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Intro</span>
+        </button>
         <button type="button" class="theme-toggle" id="theme-toggle" title="Switch between Stark HUD and Stealth Dev theme" aria-label="Toggle theme">
           <span class="theme-dot"></span>
           <span id="theme-label">STARK HUD</span>

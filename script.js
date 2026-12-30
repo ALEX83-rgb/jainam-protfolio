@@ -2,6 +2,72 @@
 
 (() => {
   const htmlEl = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 0. Spider-Man Full Opening Animation (Swing -> Land -> THWIP -> Pull Open)
+  const introEl = document.getElementById("spidey-intro");
+  const introStatus = document.getElementById("intro-status");
+  const skipBtn = document.getElementById("skip-intro");
+  const replayBtn = document.getElementById("replay-intro");
+  let introTimers = [];
+
+  function clearIntroTimers() {
+    introTimers.forEach((t) => clearTimeout(t));
+    introTimers = [];
+  }
+
+  function finishIntro() {
+    clearIntroTimers();
+    if (!introEl) return;
+    introEl.classList.add("done");
+    document.body.classList.remove("intro-lock");
+  }
+
+  function playSpideyIntro() {
+    if (!introEl) return;
+    if (reduceMotion) {
+      finishIntro();
+      return;
+    }
+    clearIntroTimers();
+    introEl.classList.remove("done", "swing", "shoot", "open");
+    document.body.classList.add("intro-lock");
+    if (introStatus) introStatus.textContent = "SPIDER-SENSE TINGLING...";
+
+    // Force reflow so replaying restarts CSS animations cleanly
+    void introEl.offsetWidth;
+
+    introTimers.push(
+      setTimeout(() => {
+        introEl.classList.add("swing");
+        if (introStatus) introStatus.textContent = "INCOMING SWING...";
+      }, 120)
+    );
+
+    introTimers.push(
+      setTimeout(() => {
+        introEl.classList.add("shoot");
+        if (introStatus) introStatus.textContent = "LOCKING WEBS TO VAULT...";
+      }, 1480)
+    );
+
+    introTimers.push(
+      setTimeout(() => {
+        introEl.classList.add("open");
+        if (introStatus) introStatus.textContent = "PORTFOLIO UNLOCKED!";
+      }, 2280)
+    );
+
+    introTimers.push(
+      setTimeout(() => {
+        finishIntro();
+      }, 3350)
+    );
+  }
+
+  if (skipBtn) skipBtn.addEventListener("click", finishIntro);
+  if (replayBtn) replayBtn.addEventListener("click", playSpideyIntro);
+  playSpideyIntro();
 
   // 1. Theme Switcher (Stark HUD <-> Stealth Dev)
   const themeBtn = document.getElementById("theme-toggle");
@@ -335,7 +401,6 @@
 
   // 9. Interactive HUD Network Node Canvas
   const canvas = document.getElementById("network-canvas");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (canvas && !reduceMotion) {
     const ctx = canvas.getContext("2d");
     let width = (canvas.width = window.innerWidth);
