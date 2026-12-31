@@ -122,6 +122,7 @@
   const navbar = document.getElementById("navbar");
   const navLinks = document.querySelectorAll(".nav-link");
   const railDots = document.querySelectorAll(".rail-dot");
+  const dockItems = document.querySelectorAll(".dock-item");
   const sections = document.querySelectorAll("section[id]");
 
   function onScroll() {
@@ -144,6 +145,7 @@
     });
     navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${current}`));
     railDots.forEach((d) => d.classList.toggle("active", d.dataset.section === current));
+    dockItems.forEach((d) => d.classList.toggle("active", d.dataset.section === current));
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -343,11 +345,13 @@
   if (menuToggle && navMenu) {
     menuToggle.addEventListener("click", () => {
       const open = navMenu.classList.toggle("open");
+      menuToggle.classList.toggle("open", open);
       menuToggle.setAttribute("aria-expanded", String(open));
     });
     navMenu.querySelectorAll("a").forEach((a) => {
       a.addEventListener("click", () => {
         navMenu.classList.remove("open");
+        menuToggle.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
