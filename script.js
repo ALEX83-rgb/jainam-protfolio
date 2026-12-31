@@ -649,4 +649,24 @@
     document.addEventListener("mouseleave", () => { webCursor.style.opacity = "0"; });
     document.addEventListener("mouseenter", () => { webCursor.style.opacity = "1"; });
   }
+
+  // 13. Hanging Spider-Man playful bounce on click
+  const hangingSpidey = document.getElementById("hanging-spidey");
+  if (hangingSpidey) {
+    const quips = [
+      "With great cloud access comes great IAM least-privilege!",
+      "Your friendly neighborhood Cyber Security student.",
+      "THWIP! Check out the LanWatch lab below.",
+      "Just hanging around securing VPCs."
+    ];
+    let qIdx = 0;
+    hangingSpidey.addEventListener("click", () => {
+      hangingSpidey.classList.remove("bounce");
+      void hangingSpidey.offsetWidth;
+      hangingSpidey.classList.add("bounce");
+      showToast(quips[qIdx % quips.length]);
+      qIdx++;
+      setTimeout(() => hangingSpidey.classList.remove("bounce"), 1150);
+    });
+  }
 })();

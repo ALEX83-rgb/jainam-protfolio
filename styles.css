@@ -1299,6 +1299,64 @@ body.hero-ready .hero-anim {
   100% { opacity: 0; transform: scaleY(0.4); transform-origin: bottom; }
 }
 
+/* Light Hanging Spider-Man in Top-Right Corner */
+.hanging-spidey {
+  position: fixed;
+  top: 0;
+  right: 42px;
+  z-index: 55;
+  width: 68px;
+  height: 152px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 0%;
+  opacity: 0.72;
+  animation: spideySway 4.8s ease-in-out infinite;
+  transition: opacity 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hanging-spidey:hover {
+  opacity: 1;
+}
+
+.hanging-spidey.bounce {
+  animation: spideyBounce 1.1s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+.hanging-spidey-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(255, 42, 60, 0.42));
+}
+
+@keyframes spideySway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes spideyBounce {
+  0% { transform: rotate(0deg) translateY(0); }
+  22% { transform: rotate(14deg) translateY(16px); }
+  48% { transform: rotate(-11deg) translateY(-4px); }
+  74% { transform: rotate(6deg) translateY(4px); }
+  100% { transform: rotate(-6deg) translateY(0); }
+}
+
+@media (max-width: 780px) {
+  .hanging-spidey {
+    right: 6px;
+    width: 44px;
+    height: 98px;
+    opacity: 0.58;
+    z-index: 45;
+  }
+}
+
 /* Custom Spider-Web Cursor (desktop pointer devices only) */
 .web-cursor {
   display: none;
