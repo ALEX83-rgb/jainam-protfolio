@@ -174,19 +174,49 @@
     revealEls.forEach((el) => el.classList.add("visible"));
   }
 
-  // 5. Subtle 3D Tilt on Project Cards
+  // 5. Subtle 3D Tilt + Cursor Spotlight on Project Cards
   if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".tilt-card").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const x = px / rect.width - 0.5;
+        const y = py / rect.height - 0.5;
+        card.style.setProperty("--mx", `${px}px`);
+        card.style.setProperty("--my", `${py}px`);
         card.style.transform = `perspective(900px) rotateX(${-y * 4.5}deg) rotateY(${x * 5}deg) translateY(-4px)`;
       });
       card.addEventListener("mouseleave", () => {
         card.style.transform = "";
       });
     });
+  }
+
+  // 5b. Animated Count-Up Metrics when scrolled into view
+  const countEls = document.querySelectorAll(".metric-num[data-count]");
+  if (countEls.length && "IntersectionObserver" in window && !reduceMotion) {
+    const countObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          const start = performance.now();
+          const dur = 950;
+          function tick(now) {
+            const p = Math.min(1, (now - start) / dur);
+            const val = Math.round((1 - Math.pow(1 - p, 3)) * target);
+            el.textContent = String(val).padStart(2, "0");
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          countObs.unobserve(el);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    countEls.forEach((el) => countObs.observe(el));
   }
 
   // 6. Skills Filter
@@ -376,4 +406,103 @@
   }
   updateClock();
   setInterval(updateClock, 1000);
+
+  // 11. Animated Ambient Background Canvas (Floating Embers + Web Mesh)
+  const canvas = document.getElementById("ambient-canvas");
+  if (canvas && !reduceMotion) {
+    const ctx = canvas.getContext("2d");
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+    const isMobile = w < 780;
+    const nodeCount = isMobile ? 22 : Math.min(48, Math.floor((w * h) / 28000));
+    const emberCount = isMobile ? 16 : 30;
+
+    const nodes = Array.from({ length: nodeCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.32,
+      vy: (Math.random() - 0.5) * 0.32,
+      r: Math.random() * 1.4 + 0.9
+    }));
+
+    const embers = Array.from({ length: emberCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vy: -(Math.random() * 0.45 + 0.18),
+      vx: (Math.random() - 0.5) * 0.25,
+      r: Math.random() * 1.9 + 0.7,
+      a: Math.random() * 0.55 + 0.18
+    }));
+
+    const mouse = { x: -9999, y: -9999 };
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }, { passive: true });
+
+    function renderBg() {
+      ctx.clearRect(0, 0, w, h);
+
+      // Floating crimson / coral embers rising gently
+      for (const e of embers) {
+        e.x += e.vx;
+        e.y += e.vy;
+        if (e.y < -10) {
+          e.y = h + 10;
+          e.x = Math.random() * w;
+        }
+        if (e.x < -10) e.x = w + 10;
+        if (e.x > w + 10) e.x = -10;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 92, 68, ${e.a})`;
+        ctx.fill();
+      }
+
+      // Subtle web-mesh connections
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 42, 60, 0.5)";
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 130) * 0.09})`;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+        }
+
+        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (md < 165) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(255, 42, 60, ${(1 - md / 165) * 0.32})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(renderBg);
+    }
+    renderBg();
+  }
 })();
