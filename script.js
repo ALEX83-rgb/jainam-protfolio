@@ -280,7 +280,7 @@
       &bull; Intro to Cyber Security — SWAYAM / UOU (72%)
     `,
     contact: () => `
-      Email: <a href="mailto:jainammm2312@gmail.com">jainammm2312@gmail.com</a><br>
+      Email: <a href="mailto:jainammm2312@outlook.com">jainammm2312@outlook.com</a><br>
       GitHub: <a href="https://github.com/ALEX83-rgb" target="_blank" rel="noopener">github.com/ALEX83-rgb</a><br>
       LinkedIn: <a href="https://linkedin.com/in/jainammmshah" target="_blank" rel="noopener">linkedin.com/in/jainammmshah</a><br>
       Site: jainamprotfolio.website
