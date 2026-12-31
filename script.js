@@ -331,8 +331,8 @@
       Code: Python, JSON, YAML
     `,
     projects: () => `
-      01. Linux Network Namespaces Lab — <a href="https://github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab" target="_blank" rel="noopener">GitHub ↗</a><br>
-      02. WireGuard VPN Gateway Lab — <a href="https://github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab" target="_blank" rel="noopener">GitHub ↗</a><br>
+      01. Linux Network Namespaces Lab — <a href="https://github.com/ALEX83-rgb/linux-namespace-enterprise-network-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a><br>
+      02. WireGuard VPN Gateway Lab — <a href="https://github.com/ALEX83-rgb/zero-trust-wireguard-vpn-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a><br>
       03. DFIR Mini Project: Windows Startup Persistence<br>
       04. LanWatch — Consent-Based LAN Monitoring Tool (Python, AES-128 + HMAC)
     `,
@@ -347,8 +347,8 @@
     `,
     contact: () => `
       Email: <a href="mailto:jainammm2312@outlook.com">jainammm2312@outlook.com</a><br>
-      GitHub: <a href="https://github.com/ALEX83-rgb" target="_blank" rel="noopener">github.com/ALEX83-rgb</a><br>
-      LinkedIn: <a href="https://linkedin.com/in/jainammmshah" target="_blank" rel="noopener">linkedin.com/in/jainammmshah</a><br>
+      GitHub: <a href="https://github.com/ALEX83-rgb" target="_blank" rel="noopener noreferrer">github.com/ALEX83-rgb</a><br>
+      LinkedIn: <a href="https://linkedin.com/in/jainammmshah" target="_blank" rel="noopener noreferrer">linkedin.com/in/jainammmshah</a><br>
       Site: jainamprotfolio.website
     `,
     resume: () => {
