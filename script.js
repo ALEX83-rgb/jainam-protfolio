@@ -407,31 +407,41 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // 11. Animated Ambient Background Canvas (Floating Embers + Web Mesh)
+  // 11. Vivid Live Wallpaper Canvas (Flowing Streaks + Rising Embers + Web Mesh)
   const canvas = document.getElementById("ambient-canvas");
   if (canvas && !reduceMotion) {
     const ctx = canvas.getContext("2d");
     let w = (canvas.width = window.innerWidth);
     let h = (canvas.height = window.innerHeight);
     const isMobile = w < 780;
-    const nodeCount = isMobile ? 22 : Math.min(48, Math.floor((w * h) / 28000));
-    const emberCount = isMobile ? 16 : 30;
+    const nodeCount = isMobile ? 28 : Math.min(62, Math.floor((w * h) / 20000));
+    const emberCount = isMobile ? 24 : 46;
+    const streakCount = isMobile ? 4 : 8;
 
     const nodes = Array.from({ length: nodeCount }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.32,
-      vy: (Math.random() - 0.5) * 0.32,
-      r: Math.random() * 1.4 + 0.9
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.8 + 1.0
     }));
 
     const embers = Array.from({ length: emberCount }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vy: -(Math.random() * 0.45 + 0.18),
-      vx: (Math.random() - 0.5) * 0.25,
-      r: Math.random() * 1.9 + 0.7,
-      a: Math.random() * 0.55 + 0.18
+      vy: -(Math.random() * 0.75 + 0.32),
+      vx: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 2.4 + 0.9,
+      a: Math.random() * 0.65 + 0.25,
+      color: Math.random() > 0.35 ? "255, 72, 66" : "255, 168, 92"
+    }));
+
+    const streaks = Array.from({ length: streakCount }, () => ({
+      x: Math.random() * w * 1.4 - w * 0.2,
+      y: Math.random() * h,
+      len: Math.random() * 160 + 90,
+      speed: Math.random() * 1.6 + 0.85,
+      alpha: Math.random() * 0.22 + 0.08
     }));
 
     const mouse = { x: -9999, y: -9999 };
@@ -448,23 +458,46 @@
     function renderBg() {
       ctx.clearRect(0, 0, w, h);
 
-      // Floating crimson / coral embers rising gently
+      // Diagonal crimson energy streaks (live wallpaper motion)
+      for (const s of streaks) {
+        s.x += s.speed;
+        s.y -= s.speed * 0.45;
+        if (s.x > w + s.len || s.y < -s.len) {
+          s.x = -s.len + Math.random() * (w * 0.4);
+          s.y = Math.random() * (h * 1.2) + h * 0.1;
+        }
+        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y + s.len * 0.45);
+        grad.addColorStop(0, `rgba(255, 42, 60, ${s.alpha})`);
+        grad.addColorStop(0.5, `rgba(255, 107, 74, ${s.alpha * 0.55})`);
+        grad.addColorStop(1, "rgba(255, 42, 60, 0)");
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.len, s.y + s.len * 0.45);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
+      // Glowing rising crimson & sunset embers
       for (const e of embers) {
         e.x += e.vx;
         e.y += e.vy;
-        if (e.y < -10) {
-          e.y = h + 10;
+        if (e.y < -12) {
+          e.y = h + 12;
           e.x = Math.random() * w;
         }
-        if (e.x < -10) e.x = w + 10;
-        if (e.x > w + 10) e.x = -10;
+        if (e.x < -12) e.x = w + 12;
+        if (e.x > w + 12) e.x = -12;
         ctx.beginPath();
         ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 92, 68, ${e.a})`;
+        ctx.fillStyle = `rgba(${e.color}, ${e.a})`;
+        ctx.shadowColor = `rgba(${e.color}, 0.7)`;
+        ctx.shadowBlur = 8;
         ctx.fill();
       }
+      ctx.shadowBlur = 0;
 
-      // Subtle web-mesh connections
+      // Dynamic web-mesh constellation lines
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         a.x += a.vx;
@@ -474,29 +507,29 @@
 
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 42, 60, 0.5)";
+        ctx.fillStyle = "rgba(255, 62, 78, 0.72)";
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 130) {
+          if (dist < 145) {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 130) * 0.09})`;
-            ctx.lineWidth = 0.9;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 145) * 0.16})`;
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
 
         const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (md < 165) {
+        if (md < 185) {
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(255, 42, 60, ${(1 - md / 165) * 0.32})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(255, 42, 60, ${(1 - md / 185) * 0.55})`;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
         }
       }
