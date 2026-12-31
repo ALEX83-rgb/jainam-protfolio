@@ -116,39 +116,105 @@
   }
   setTimeout(tickRole, 2200);
 
-  // 3. Scroll-Linked Parallax + Progress Bar + Active Rail/Nav
+  // 3. Scroll-Linked Parallax + Progress Bar + Active Rail/Nav + Live Telemetry
   const progressBar = document.getElementById("scroll-progress");
   const heroImg = document.getElementById("hero-img");
   const navbar = document.getElementById("navbar");
   const navLinks = document.querySelectorAll(".nav-link");
   const railDots = document.querySelectorAll(".rail-dot");
   const dockItems = document.querySelectorAll(".dock-item");
+  const telSec = document.getElementById("tel-sec");
+  const telPct = document.getElementById("tel-pct");
   const sections = document.querySelectorAll("section[id]");
+
+  const SEC_LABELS = {
+    top: "00_HOME",
+    about: "01_DOSSIER",
+    skills: "02_ARSENAL",
+    projects: "03_LABS",
+    console: "04_SHELL",
+    certs: "05_CERTS",
+    contact: "06_COMMS"
+  };
 
   function onScroll() {
     const sy = window.scrollY;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (progressBar && maxScroll > 0) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.round((sy / maxScroll) * 100));
+    if (progressBar) {
       progressBar.style.width = `${(sy / maxScroll) * 100}%`;
     }
+    if (telPct) telPct.textContent = `${String(pct).padStart(2, "0")}%`;
     if (navbar) navbar.classList.toggle("scrolled", sy > 36);
 
-    if (heroImg && !reduceMotion && sy < window.innerHeight * 1.2) {
-      const yShift = sy * 0.16;
-      const scale = 1.03 + sy * 0.00018;
+    if (heroImg && sy < window.innerHeight * 1.3) {
+      const yShift = sy * 0.2;
+      const scale = 1.03 + sy * 0.00024;
       heroImg.style.transform = `translate3d(0, ${yShift}px, 0) scale(${scale})`;
     }
+
+    // Subtle scroll-linked float on section headers
+    sections.forEach((sec) => {
+      const hdr = sec.querySelector(".section-header");
+      if (!hdr) return;
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        const norm = (rect.top - window.innerHeight * 0.5) / window.innerHeight;
+        hdr.style.transform = `translate3d(0, ${(norm * 18).toFixed(1)}px, 0)`;
+      }
+    });
 
     let current = "top";
     sections.forEach((sec) => {
       if (sy >= sec.offsetTop - 220) current = sec.id;
     });
+    if (telSec) telSec.textContent = `SEC: ${SEC_LABELS[current] || current.toUpperCase()}`;
     navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${current}`));
     railDots.forEach((d) => d.classList.toggle("active", d.dataset.section === current));
     dockItems.forEach((d) => d.classList.toggle("active", d.dataset.section === current));
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // 3b. Developer "Decrypt" Text Effect on Section Tags when scrolled into view
+  const cipherChars = "01#@$%&*/_<>";
+  function decryptTag(el) {
+    const finalText = el.dataset.final || el.textContent;
+    el.dataset.final = finalText;
+    el.classList.add("decrypting");
+    let iter = 0;
+    const interval = setInterval(() => {
+      el.textContent = finalText
+        .split("")
+        .map((ch, idx) => {
+          if (ch === " " || ch === "—" || ch === "-") return ch;
+          if (idx < iter) return finalText[idx];
+          return cipherChars[Math.floor(Math.random() * cipherChars.length)];
+        })
+        .join("");
+      iter += 0.65;
+      if (iter >= finalText.length) {
+        clearInterval(interval);
+        el.textContent = finalText;
+        el.classList.remove("decrypting");
+      }
+    }, 28);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const tagObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            decryptTag(entry.target);
+            tagObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    document.querySelectorAll(".section-tag").forEach((tag) => tagObs.observe(tag));
+  }
 
   // 4. Staggered Scroll Reveals (IntersectionObserver)
   const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
@@ -409,7 +475,7 @@
 
   // 11. Vivid Live Wallpaper Canvas (Flowing Streaks + Rising Embers + Web Mesh)
   const canvas = document.getElementById("ambient-canvas");
-  if (canvas && !reduceMotion) {
+  if (canvas) {
     const ctx = canvas.getContext("2d");
     let w = (canvas.width = window.innerWidth);
     let h = (canvas.height = window.innerHeight);

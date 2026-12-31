@@ -163,6 +163,98 @@ main, .metrics-ribbon, .footer {
   opacity: 1;
 }
 
+/* Infinite Developer Ticker Marquee */
+.dev-marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8, 10, 18, 0.72);
+  backdrop-filter: blur(10px);
+  padding: 13px 0;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(248, 250, 252, 0.78);
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.m-dot {
+  color: var(--crimson);
+  font-size: 0.7rem;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Live Developer Scroll Telemetry Pill (bottom-left desktop) */
+.dev-telemetry {
+  position: fixed;
+  bottom: 20px;
+  left: 22px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(248, 250, 252, 0.82);
+  background: rgba(9, 12, 22, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 42, 60, 0.35);
+  border-radius: 999px;
+  padding: 7px 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.tel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 10px var(--crimson);
+  animation: pulseDot 1.6s infinite;
+}
+
+.tel-sep { opacity: 0.35; }
+#tel-pct { color: var(--coral); font-weight: 700; }
+
+@media (max-width: 780px) {
+  .dev-telemetry { display: none; }
+}
+
+/* Scroll-driven dynamic entrance boost */
+.reveal, .reveal-left, .reveal-right {
+  will-change: transform, opacity;
+}
+
+.section-tag.decrypting {
+  color: #fff;
+  text-shadow: 0 0 12px rgba(255, 42, 60, 0.75);
+}
+
+/* Ambient Global Glow on cards */
+.panel, .timeline-card, .focus-panel, .skill-card, .cert-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
 /* Animated sheen on primary button */
 .btn-crimson {
   position: relative;
@@ -1527,6 +1619,5 @@ body.hero-ready .hero-anim {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .reveal, .reveal-left, .reveal-right, .hero-anim { opacity: 1; transform: none; }
 }

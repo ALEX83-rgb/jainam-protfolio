@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Animated Background Layers (fixed across whole site) -->
@@ -193,6 +193,28 @@
           <span class="metric-num">2027</span>
           <span class="metric-label">B.Sc. Cyber Security</span>
         </div>
+      </div>
+    </div>
+
+    <!-- Developer Stack Infinite Marquee -->
+    <div class="dev-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>// AWS_IAM_HARDENING</span><span class="m-dot">&#9670;</span>
+        <span>WIREGUARD_VPN</span><span class="m-dot">&#9670;</span>
+        <span>LANWATCH_AES128</span><span class="m-dot">&#9670;</span>
+        <span>LINUX_NAMESPACES</span><span class="m-dot">&#9670;</span>
+        <span>IPTABLES_FIREWALL</span><span class="m-dot">&#9670;</span>
+        <span>DFIR_PERSISTENCE</span><span class="m-dot">&#9670;</span>
+        <span>CLOUDGOAT_TERRAFORM</span><span class="m-dot">&#9670;</span>
+        <span>TCPDUMP_WIRESHARK</span><span class="m-dot">&#9670;</span>
+        <span>// AWS_IAM_HARDENING</span><span class="m-dot">&#9670;</span>
+        <span>WIREGUARD_VPN</span><span class="m-dot">&#9670;</span>
+        <span>LANWATCH_AES128</span><span class="m-dot">&#9670;</span>
+        <span>LINUX_NAMESPACES</span><span class="m-dot">&#9670;</span>
+        <span>IPTABLES_FIREWALL</span><span class="m-dot">&#9670;</span>
+        <span>DFIR_PERSISTENCE</span><span class="m-dot">&#9670;</span>
+        <span>CLOUDGOAT_TERRAFORM</span><span class="m-dot">&#9670;</span>
+        <span>TCPDUMP_WIRESHARK</span><span class="m-dot">&#9670;</span>
       </div>
     </div>
 
@@ -596,6 +618,14 @@
     </a>
   </nav>
 
-  <script src="script.js?v=4"></script>
+  <!-- Live Developer Scroll Telemetry Pill (desktop) -->
+  <div class="dev-telemetry" id="dev-telemetry" aria-hidden="true">
+    <span class="tel-dot"></span>
+    <span id="tel-sec">SEC: 00_HOME</span>
+    <span class="tel-sep">|</span>
+    <span id="tel-pct">00%</span>
+  </div>
+
+  <script src="script.js?v=5"></script>
 </body>
 </html>
