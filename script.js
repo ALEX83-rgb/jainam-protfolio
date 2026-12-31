@@ -604,4 +604,49 @@
     }
     renderBg();
   }
+
+  // 12. Custom Small Spider-Web Cursor + Click Web Ripple (desktop only)
+  const webCursor = document.getElementById("web-cursor");
+  if (webCursor && window.matchMedia("(pointer: fine)").matches) {
+    document.body.classList.add("has-web-cursor");
+    let tx = -100, ty = -100;
+    let cx = -100, cy = -100;
+
+    window.addEventListener("mousemove", (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    }, { passive: true });
+
+    function followCursor() {
+      cx += (tx - cx) * 0.28;
+      cy += (ty - cy) * 0.28;
+      webCursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(followCursor);
+    }
+    followCursor();
+
+    const hoverSelector = "a, button, input, [role='tab'], .chip, .project-card, .cert-card, .skill-card";
+    document.addEventListener("mouseover", (e) => {
+      if (e.target.closest(hoverSelector)) webCursor.classList.add("hover");
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest(hoverSelector)) webCursor.classList.remove("hover");
+    });
+
+    window.addEventListener("mousedown", (e) => {
+      webCursor.classList.add("clicking");
+      const ripple = document.createElement("div");
+      ripple.className = "web-click-ripple";
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 580);
+    });
+    window.addEventListener("mouseup", () => {
+      webCursor.classList.remove("clicking");
+    });
+
+    document.addEventListener("mouseleave", () => { webCursor.style.opacity = "0"; });
+    document.addEventListener("mouseenter", () => { webCursor.style.opacity = "1"; });
+  }
 })();

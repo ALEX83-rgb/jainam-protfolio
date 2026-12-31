@@ -1299,6 +1299,79 @@ body.hero-ready .hero-anim {
   100% { opacity: 0; transform: scaleY(0.4); transform-origin: bottom; }
 }
 
+/* Custom Spider-Web Cursor (desktop pointer devices only) */
+.web-cursor {
+  display: none;
+}
+
+@media (pointer: fine) {
+  body.has-web-cursor,
+  body.has-web-cursor a,
+  body.has-web-cursor button,
+  body.has-web-cursor input,
+  body.has-web-cursor [role="tab"] {
+    cursor: none !important;
+  }
+
+  .web-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    z-index: 10000;
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.88);
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    filter: drop-shadow(0 0 8px rgba(255, 42, 60, 0.72));
+    will-change: transform;
+  }
+
+  .web-cursor-svg {
+    width: 100%;
+    height: 100%;
+    animation: webSpin 14s linear infinite;
+  }
+
+  .web-cursor.hover {
+    width: 48px;
+    height: 48px;
+    color: #ff2a3c;
+    filter: drop-shadow(0 0 14px rgba(255, 42, 60, 0.95));
+  }
+
+  .web-cursor.clicking {
+    width: 26px;
+    height: 26px;
+    color: #ff6b4a;
+  }
+
+  .web-click-ripple {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.8px solid rgba(255, 42, 60, 0.9);
+    box-shadow: 0 0 14px rgba(255, 42, 60, 0.55);
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    animation: webRipple 0.55s ease-out forwards;
+  }
+}
+
+@keyframes webSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes webRipple {
+  0% { width: 12px; height: 12px; opacity: 0.95; }
+  100% { width: 72px; height: 72px; opacity: 0; }
+}
+
 /* Mobile Bottom App Dock (hidden on desktop) */
 .mobile-dock {
   display: none;

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Animated Background Layers (fixed across whole site) -->
@@ -626,6 +626,23 @@
     <span id="tel-pct">00%</span>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <!-- Custom Spider-Web Cursor (desktop only) -->
+  <div class="web-cursor" id="web-cursor" aria-hidden="true">
+    <svg viewBox="0 0 48 48" class="web-cursor-svg">
+      <g stroke="currentColor" stroke-width="1.35" fill="none" stroke-linecap="round">
+        <!-- Radial spokes -->
+        <line x1="24" y1="2" x2="24" y2="46" />
+        <line x1="2" y1="24" x2="46" y2="24" />
+        <line x1="8.5" y1="8.5" x2="39.5" y2="39.5" />
+        <line x1="39.5" y1="8.5" x2="8.5" y2="39.5" />
+        <!-- Web rings -->
+        <polygon points="24,14 31,17 34,24 31,31 24,34 17,31 14,24 17,17" />
+        <polygon points="24,6 36.5,11.5 42,24 36.5,36.5 24,42 11.5,36.5 6,24 11.5,11.5" stroke-opacity="0.7" />
+      </g>
+      <circle cx="24" cy="24" r="2.2" fill="#ff2a3c" />
+    </svg>
+  </div>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>
